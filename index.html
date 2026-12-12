@@ -282,7 +282,12 @@
     #modal-tab-gallery .group\/shot {height:auto}
     #modal-tab-gallery .group\/shot img {height:clamp(12rem,40vh,20rem)}
     #modal-tab-gallery [data-gallery-idx] {overflow-wrap:anywhere}
-    #home .grid-cols-3 > div {min-width:0;overflow-wrap:anywhere}
+    #hero-orbit {height:clamp(260px,65vw,420px)}
+    @media(min-width:1024px) {
+      #hero-orbit {height:clamp(360px,40vw,540px)}
+    }
+    #hero-stage-btn {cursor:pointer}
+    #hero-orbit:has(button:disabled) {display:none}
 
     #project-modal, #contact, #ats-resume-sheet {overflow-wrap:anywhere}
     #project-modal > div, #ats-resume-sheet {overscroll-behavior:contain}
@@ -292,9 +297,7 @@
     body:is(.free-orbit,.stage-view) #webgl-stage {opacity:1!important}
     @media(max-width:430px) {
       #home {padding-top:1.25rem}
-      #home > .grid > :first-child {min-height:calc(100svh - 7rem)}
       #hero-heading {overflow-wrap:anywhere}
-      #home .grid-cols-3 {overflow-wrap:anywhere}
       #home .space-y-6 > :not(.hidden) ~ :not(.hidden) {margin-top:1rem}
       #home .rounded-full.inline-flex {flex-wrap:nowrap}
       #home .rounded-full.inline-flex > :first-child {flex-shrink:0}
@@ -597,34 +600,10 @@
             </div>
           </div>
 
-          <!-- Right Orbital Stage Clearance & Interactive Legend (Zero Overlap with Text) -->
-          <div class="lg:col-span-5 flex flex-col justify-between min-h-[240px] lg:min-h-[460px]">
-            <div class="hidden lg:block flex-1" aria-hidden="true"></div>
-            <div class="glass-card rounded-2xl p-5 max-w-md w-full lg:ml-auto space-y-3 border-violet-400/25">
-              <div class="flex items-center justify-between font-mono text-[11px]">
-                <span class="text-cyan-300 uppercase tracking-wider">Interactive 3D Architecture</span>
-                <button id="hero-stage-btn" type="button" class="text-violet-300 hover:text-white underline underline-offset-2">
-                  Inspect 3D View
-                </button>
-              </div>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Three-layer full-stack orbital model with four clickable project nodes. Click any 3D crystal to open its screenshot gallery and architecture overview.
-              </p>
-              <div class="grid grid-cols-3 gap-2 pt-1 font-mono text-[10px]">
-                <div class="p-2 rounded-lg bg-cyan-400/10 border border-cyan-400/20 text-cyan-200">
-                  <div class="font-semibold">Frontend</div>
-                  <div class="text-slate-400 mt-0.5">React.js UI</div>
-                </div>
-                <div class="p-2 rounded-lg bg-violet-400/10 border border-violet-400/20 text-violet-200">
-                  <div class="font-semibold">Backend</div>
-                  <div class="text-slate-400 mt-0.5">Spring / Node</div>
-                </div>
-                <div class="p-2 rounded-lg bg-blue-400/10 border border-blue-400/20 text-blue-200">
-                  <div class="font-semibold">Data &amp; ML</div>
-                  <div class="text-slate-400 mt-0.5">SQL / Mongo</div>
-                </div>
-              </div>
-            </div>
+          <div id="hero-orbit" class="lg:col-span-5 flex items-end justify-center">
+            <button id="hero-stage-btn" type="button" class="glass-card rounded-full px-4 py-2 font-mono text-xs text-violet-300 hover:text-white min-h-[40px]">
+              Inspect 3D View
+            </button>
           </div>
         </div>
       </section>
@@ -2526,7 +2505,9 @@
         }, { passive: true });
       }
 
-      canvas.addEventListener('click', (e) => {
+      // The transparent hero column sits above the fixed WebGL canvas.
+      function pickCrystal(e) {
+        if (e.target.closest('button')) return;
         pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
         pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
@@ -2534,8 +2515,9 @@
         if (hits.length > 0) {
           openProjectModal(hits[0].object.userData.projectId, 'gallery');
         }
-      });
-
+      }
+      canvas.addEventListener('click', pickCrystal);
+      orbitSlot.addEventListener('click', pickCrystal);
     }
 
     function bindScroll() {
@@ -2901,6 +2883,7 @@
     }
 
     const modalElements = [projectModal,resumeModal,cmdPalette];
+    const orbitSlot = document.getElementById('hero-orbit');
     let lastFrame = 0;
     function animate(now = performance.now()) {
       if (!renderer || document.hidden) return;
@@ -2934,7 +2917,22 @@
 
       let lockedWorldPos = null;
       const occupied = [];
-      const allowCallouts = isFreeOrbit || isStageView || (window.innerWidth >= 1024 && scrollProgress < 0.09);
+      // Frame the same scene in the hero, returning to full screen for orbit controls.
+      const slot = orbitSlot.getBoundingClientRect();
+      const inHero = !isFreeOrbit && !isStageView && slot.bottom > 0;
+      const allowCallouts = isFreeOrbit || isStageView || (inHero && slot.width >= 390);
+      if (inHero) {
+        const size = Math.min(slot.width * 0.91, (slot.height - 54) * 1.28);
+        camera.zoom = size / innerHeight;
+        camera.setViewOffset(innerWidth, innerHeight,
+          (innerWidth - slot.width) / 2 - slot.left,
+          (innerHeight - slot.height) / 2 - slot.top + 24, innerWidth, innerHeight);
+        if (renderer.domElement.style.opacity !== '1') renderer.domElement.style.opacity = '1';
+      } else if (camera.view?.enabled) {
+        camera.zoom = 1;
+        camera.clearViewOffset();
+        renderer.domElement.style.opacity = isLowPower ? '' : String(Math.max(0.14, 1 - scrollProgress * 2.8));
+      }
 
       projectCrystals.forEach((item) => {
         const isLocked = focusedCrystalId === item.project.id;
@@ -2961,14 +2959,11 @@
           const isBehind = projected.z > 1;
           const x = (projected.x * 0.5 + 0.5) * window.innerWidth;
           const y = (-projected.y * 0.5 + 0.5) * window.innerHeight;
-          // Keep 3D callout tags confined to the right orbital area in Hero view so text never overlaps
-          const minDesktopX = (!isFreeOrbit && !isStageView && window.innerWidth >= 1024) ? window.innerWidth * 0.55 : 65;
-          const inBounds = x > minDesktopX && x < window.innerWidth - 65 && y > 85 && y < window.innerHeight - 90;
-
+          const inBounds = y > 85 && y < innerHeight - 90;
           const width = item.labelWidth || 210, height = item.labelHeight || 56;
           const left = x - width / 2, top = y - height * 1.35;
-          const fits = (isFreeOrbit || isStageView || y < innerHeight * 0.58) && left > 8 && left + width < innerWidth - 8 && top > 80 &&
-            (isFreeOrbit || isStageView || left > innerWidth * 0.59) &&
+          const fits = left > 8 && left + width < innerWidth - 8 && top > 80 &&
+            (!inHero || (left >= slot.left && left + width <= slot.right && top >= slot.top && y < slot.bottom - 48)) &&
             !occupied.some(box => Math.abs(x-box.x) < (width+box.width)/2+6 && Math.abs(top-box.top) < Math.max(height,box.height)+6);
           if (allowCallouts && fits && !isBehind && inBounds && (!isStageView || isLocked)) {
             occupied.push({x,top,width,height});
@@ -2994,12 +2989,12 @@
       } else if (isFreeOrbit || isStageView) {
         controls.update();
       } else {
-        const desktopShiftX = window.innerWidth >= 1024 ? 3.35 * Math.max(0, 1 - scrollProgress * 2.0) : 0;
+        const desktopShiftX = !inHero && window.innerWidth >= 1024 ? 3.35 * Math.max(0, 1 - scrollProgress * 2.0) : 0;
         coreGroup.position.x += (desktopShiftX - coreGroup.position.x) * 0.06;
 
-        const targetCamX = Math.sin(scrollProgress * Math.PI * 1.1) * 2.2 + mouseParallax.x * 0.4;
+        const targetCamX = (inHero ? 0 : Math.sin(scrollProgress * Math.PI * 1.1) * 2.2) + mouseParallax.x * 0.4;
         const targetCamY = 2.0 - scrollProgress * 1.9 + mouseParallax.y * 0.3;
-        const targetCamZ = 13.4 - Math.sin(scrollProgress * Math.PI) * 1.8;
+        const targetCamZ = inHero ? 13.4 : 13.4 - Math.sin(scrollProgress * Math.PI) * 1.8;
 
         camera.position.lerp(tempVec.set(targetCamX, targetCamY, targetCamZ), 0.06);
         camera.lookAt(coreGroup.position.x * 0.5, 0, 0);
