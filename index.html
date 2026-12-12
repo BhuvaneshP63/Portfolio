@@ -1,0 +1,3047 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhuvanesh P | Aspiring Full Stack Developer — Java, Spring Boot &amp; React</title>
+  <meta
+    name="description"
+    content="Portfolio of Bhuvanesh P, Aspiring Full Stack Developer and B.E. Computer Science and Engineering undergraduate at Kumaraguru College of Technology. Skilled in Java, Spring Boot, Hibernate, React.js, Node.js, Express.js, MySQL, MongoDB, and REST APIs."
+  />
+  <meta
+    name="keywords"
+    content="Bhuvanesh P, Aspiring Full Stack Developer, Java Developer, Spring Boot, React.js, MERN Stack, Hibernate, Node.js, MySQL, MongoDB, Software Development Internship"
+  />
+  <meta name="author" content="Bhuvanesh P" />
+  <meta name="theme-color" content="#050816" />
+
+  <!-- Open Graph & Social Sharing Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bhuvanesh P | Aspiring Full Stack Developer" />
+  <meta
+    property="og:description"
+    content="Full Stack & Software Engineering Portfolio featuring ClimateGuard AI, The One Rail, Smart Water Complaint Management System, and Vehicle Failure Prediction."
+  />
+  <meta property="og:site_name" content="Bhuvanesh P — Developer Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bhuvanesh P | Aspiring Full Stack Developer" />
+  <meta
+    name="twitter:description"
+    content="Java, Spring Boot, Hibernate, React.js, Node.js, MySQL & MongoDB Developer Portfolio."
+  />
+
+  <!-- Custom Developer-Themed SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='55%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050816'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M22 23L13 32l9 9M42 23l9 9-9 9M35 20l-6 24' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Typography: Inter, Space Grotesk & JetBrains Mono -->
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./assets/layout.css">
+  <style>
+    :root {
+      --bg-navy: #050816;
+      --glass-bg: rgba(11, 17, 38, 0.78);
+      --glass-border: rgba(148, 163, 184, 0.14);
+      --cyan-edge: rgba(34, 211, 238, 0.32);
+      --violet-edge: rgba(139, 92, 246, 0.26);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-navy);
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+    }
+
+    /* High-Visibility Keyboard Focus Indicator */
+    :focus-visible {
+      outline: 2px solid #22d3ee;
+      outline-offset: 2px;
+    }
+
+    /* Lightweight Ambient Dark Navy / Electric Blue / Cyan / Violet Backdrop */
+    .ambient-backdrop {
+      position: fixed;
+      inset: -12%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(34, 211, 238, 0.1), transparent 40%),
+        radial-gradient(circle at 84% 24%, rgba(139, 92, 246, 0.12), transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(59, 130, 246, 0.1), transparent 46%);
+      animation: ambientShift 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes ambientShift {
+      0% {
+        transform: translate3d(-1%, -1%, 0);
+      }
+      100% {
+        transform: translate3d(1%, 1%, 0);
+      }
+    }
+
+    /* Full-Viewport WebGL Stage */
+    #webgl-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      transition: opacity 0.4s ease;
+    }
+
+    .spatial-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 73% 46%, transparent 20%, rgba(5, 8, 22, 0.82) 86%),
+        linear-gradient(to bottom, rgba(5, 8, 22, 0.6) 0%, transparent 16%, transparent 84%, rgba(5, 8, 22, 0.94) 100%);
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #22d3ee, #3b82f6, #8b5cf6);
+    }
+
+    /* Refined Glassmorphism Surface with Subtle Gradient Border & Realistic Shadow */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+        0 18px 40px -20px rgba(2, 6, 23, 0.9);
+      transition:
+        border-color 0.25s ease,
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--cyan-edge),
+        var(--violet-edge) 48%,
+        transparent 78%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.32);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+        0 22px 46px -20px rgba(15, 23, 42, 0.95);
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Active Navigation Item State */
+    .nav-link.is-active {
+      color: #22d3ee;
+      background-color: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-reveal-ready .reveal-section {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .js-reveal-ready .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Projected Node Tags */
+    .callout-pill {
+      position: fixed;
+      z-index: 15;
+      transform: translate(-50%, -135%);
+      pointer-events: auto;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Stage View & Free Orbit HUD State */
+    body.stage-view #hud-scroll-content {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+    }
+
+    body.free-orbit #hud-scroll-content {
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    #hud-scroll-content {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    body.low-power #webgl-stage {
+      opacity: 0.2;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050816;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.32);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(34, 211, 238, 0.55);
+    }
+
+    /* Reduced Motion Accessibility Support */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ambient-backdrop {
+        animation: none !important;
+      }
+      .js-reveal-ready .reveal-section {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* Clean Single-Column Printable ATS Resume Styling */
+    html {scroll-padding:5rem 0 6rem}
+    main:focus {outline:none}
+    #back-to-top-btn {position:fixed}
+    #hero-heading {line-height:1.05}
+    #projected-labels-layer {z-index:25}
+    .callout-pill {max-width:min(210px,45vw);overflow-wrap:anywhere}
+    #toast-notification {max-width:calc(100vw - 2rem);overflow-wrap:anywhere}
+    #project-modal .truncate {white-space:normal}
+    @media(max-width:480px) {
+      [data-project-card] .truncate {white-space:normal;overflow-wrap:anywhere}
+    }
+    #modal-tab-gallery .group\/shot > div:last-child {position:static;margin-top:.5rem}
+    #modal-tab-gallery .group\/shot {height:auto}
+    #modal-tab-gallery .group\/shot img {height:clamp(12rem,40vh,20rem)}
+    #modal-tab-gallery [data-gallery-idx] {overflow-wrap:anywhere}
+    #home .grid-cols-3 > div {min-width:0;overflow-wrap:anywhere}
+
+    #project-modal, #contact, #ats-resume-sheet {overflow-wrap:anywhere}
+    #project-modal > div, #ats-resume-sheet {overscroll-behavior:contain}
+    #ats-resume-sheet :focus-visible {outline-color:#075985}
+    #cmd-input::placeholder {color:#94a3b8}
+    .sr-only:focus {z-index:60}
+    body:is(.free-orbit,.stage-view) #webgl-stage {opacity:1!important}
+    @media(max-width:430px) {
+      #home {padding-top:1.25rem}
+      #home > .grid > :first-child {min-height:calc(100svh - 7rem)}
+      #hero-heading {overflow-wrap:anywhere}
+      #home .grid-cols-3 {overflow-wrap:anywhere}
+      #home .space-y-6 > :not(.hidden) ~ :not(.hidden) {margin-top:1rem}
+      #home .rounded-full.inline-flex {flex-wrap:nowrap}
+      #home .rounded-full.inline-flex > :first-child {flex-shrink:0}
+      #home .rounded-full.inline-flex > :last-child {min-width:0}
+      #home .flex.flex-wrap.gap-2 > span {padding-inline:.5rem}
+      #project-modal > div {padding:1rem}
+      #project-modal h3 {font-size:1.25rem;line-height:1.3}
+    }
+    body:has([role=dialog]:not(.hidden)) {overflow:hidden}
+    button:disabled {cursor:not-allowed;opacity:.62}
+    #ats-resume-sheet .no-print > div {flex-wrap:wrap}
+    #modal-tab-gallery img {object-fit:contain;object-position:center}
+    #mobile-nav-drawer {max-height:75vh;overflow:auto}
+    #cmd-results {max-height:min(20rem,65vh)}
+    #bottom-dock {width:max-content}
+    #bottom-dock button {white-space:nowrap}
+    @media(max-width:560px){
+      #bottom-dock > div {flex-wrap:wrap;justify-content:center;gap:3px}
+      #bottom-dock button {padding-inline:6px;font-size:11px}
+      #contact {padding-bottom:9rem}
+      #back-to-top-btn {bottom:7rem}
+    }
+    @media print {
+      html,body:has(#ats-resume-modal) {overflow:visible!important;scroll-padding:0}
+      #ats-resume-sheet {font-family:Arial,sans-serif}
+      #ats-resume-sheet :is(p,li,span) {font-size:10pt;line-height:1.25}
+      #ats-resume-sheet > div {margin-top:8px}
+      #ats-resume-sheet h3 {break-after:avoid}
+      #ats-resume-sheet li {break-inside:avoid}
+
+      @page {
+        margin: 0.45in;
+        size: auto;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        overflow: visible !important;
+      }
+      .ambient-backdrop,
+      #webgl-stage,
+      .spatial-vignette,
+      #scroll-progress,
+      #projected-labels-layer,
+      #toast-notification,
+      header,
+      #spatial-status-pill,
+      #hud-scroll-content,
+      #bottom-dock,
+      #back-to-top-btn,
+      #project-modal,
+      #command-palette,
+      .no-print {
+        display: none !important;
+      }
+      #ats-resume-modal {
+        position: static !important;
+        display: block !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+      }
+      #ats-resume-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400/25 selection:text-cyan-100">
+  <!-- Skip Navigation Link for Keyboard Accessibility -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-cyan-400 focus:text-slate-950 focus:font-mono focus:text-xs focus:font-semibold"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Top Scroll Hairline -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Backdrop & Three.js r160 WebGL Stage -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <canvas id="webgl-stage" aria-label="Interactive 3D orbital software architecture graphic"></canvas>
+  <div class="spatial-vignette" aria-hidden="true"></div>
+
+  <!-- 3D-to-2D Projected Crystal Labels (Hero / 3D Mode Only) -->
+  <div id="projected-labels-layer" class="fixed inset-0 z-15 pointer-events-none overflow-hidden"></div>
+
+  <!-- Action Confirmation Toast -->
+  <div
+    id="toast-notification"
+    role="status"
+    aria-live="polite"
+    class="fixed top-20 right-4 sm:right-6 z-50 translate-x-8 opacity-0 pointer-events-none transition-all duration-200"
+  >
+    <div class="glass-card rounded-xl px-4 py-2.5 flex items-center gap-2.5 border-cyan-400/40">
+      <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+      <span id="toast-message" class="font-mono text-xs text-slate-100">Copied</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3">
+    <div class="max-w-7xl mx-auto glass-card rounded-2xl px-4 h-14 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0 min-h-[40px]" aria-label="Bhuvanesh P Home">
+        <span class="px-2.5 py-1 rounded-lg bg-gradient-to-br from-cyan-400/20 to-violet-500/25 border border-cyan-400/40 font-mono font-semibold text-xs text-cyan-300 group-hover:border-cyan-300 transition-colors">
+          BP
+        </span>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-sm tracking-tight text-white leading-none">Bhuvanesh P</span>
+          <span class="font-mono text-[10px] text-slate-400 mt-0.5 hidden sm:inline">Full Stack Developer</span>
+        </div>
+      </a>
+
+      <!-- Primary Navigation Links (All 8 Required Sections) -->
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1 text-xs font-medium text-slate-300">
+        <a href="#home" data-nav-target="home" class="nav-link is-active px-2.5 py-1.5 rounded-lg border border-transparent hover:text-cyan-300 transition-colors">Home</a>
+        <a href="#about" data-nav-target="about" class="nav-link px-2.5 py-1.5 rounded-lg border border-transparent hover:text-cyan-300 transition-colors">About</a>
+        <a href="#skills" data-nav-target="skills" class="nav-link px-2.5 py-1.5 rounded-lg border border-transparent hover:text-cyan-300 transition-colors">Skills</a>
+        <a href="#projects" data-nav-target="projects" class="nav-link px-2.5 py-1.5 rounded-lg border border-transparent hover:text-cyan-300 transition-colors">Projects</a>
+        <a href="#experience" data-nav-target="experience" class="nav-link px-2.5 py-1.5 rounded-lg border border-transparent hover:text-cyan-300 transition-colors">Experience</a>
+        <a href="#education" data-nav-target="education" class="nav-link px-2.5 py-1.5 rounded-lg border border-transparent hover:text-cyan-300 transition-colors">Education</a>
+        <a href="#certifications" data-nav-target="certifications" class="nav-link px-2.5 py-1.5 rounded-lg border border-transparent hover:text-cyan-300 transition-colors">Certifications</a>
+        <a href="#contact" data-nav-target="contact" class="nav-link px-2.5 py-1.5 rounded-lg border border-transparent hover:text-cyan-300 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Utility Buttons + Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <button
+          id="open-resume-nav-btn"
+          type="button"
+          class="hidden sm:inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-xl bg-white/[0.05] hover:bg-cyan-400/15 border border-white/10 hover:border-cyan-400/40 text-xs font-mono text-slate-200 hover:text-cyan-300 transition-all"
+        >
+          View Resume
+        </button>
+
+        <button
+          id="cmd-palette-trigger"
+          type="button"
+          class="px-2.5 py-1.5 min-h-[36px] rounded-xl bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/35 text-xs font-mono text-violet-200 flex items-center gap-1 transition-all"
+          title="Quick Navigation Palette (Ctrl+K / Cmd+K)"
+          aria-label="Open Quick Navigation Palette"
+        >
+          <span>⌘K</span>
+        </button>
+
+        <!-- Responsive Hamburger Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+          class="xl:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-slate-200 transition-colors"
+        >
+          <svg id="hamburger-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="hamburger-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Tablet / Mobile Navigation Drawer -->
+    <nav
+      id="mobile-nav-drawer"
+      aria-label="Mobile Navigation"
+      class="hidden xl:hidden max-w-7xl mx-auto mt-2 glass-card rounded-2xl p-3.5 border-cyan-400/25"
+    >
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-xs">
+        <a href="#home" data-nav-target="home" class="nav-link mobile-nav-link is-active px-3 py-2.5 rounded-xl border border-transparent text-slate-200 hover:text-cyan-300">Home</a>
+        <a href="#about" data-nav-target="about" class="nav-link mobile-nav-link px-3 py-2.5 rounded-xl border border-transparent text-slate-200 hover:text-cyan-300">About</a>
+        <a href="#skills" data-nav-target="skills" class="nav-link mobile-nav-link px-3 py-2.5 rounded-xl border border-transparent text-slate-200 hover:text-cyan-300">Skills</a>
+        <a href="#projects" data-nav-target="projects" class="nav-link mobile-nav-link px-3 py-2.5 rounded-xl border border-transparent text-slate-200 hover:text-cyan-300">Projects</a>
+        <a href="#experience" data-nav-target="experience" class="nav-link mobile-nav-link px-3 py-2.5 rounded-xl border border-transparent text-slate-200 hover:text-cyan-300">Experience</a>
+        <a href="#education" data-nav-target="education" class="nav-link mobile-nav-link px-3 py-2.5 rounded-xl border border-transparent text-slate-200 hover:text-cyan-300">Education</a>
+        <a href="#certifications" data-nav-target="certifications" class="nav-link mobile-nav-link px-3 py-2.5 rounded-xl border border-transparent text-slate-200 hover:text-cyan-300">Certifications</a>
+        <a href="#contact" data-nav-target="contact" class="nav-link mobile-nav-link px-3 py-2.5 rounded-xl border border-transparent text-slate-200 hover:text-cyan-300">Contact</a>
+      </div>
+      <div class="mt-2 pt-2 border-t border-white/10 flex justify-end">
+        <button
+          id="mobile-resume-btn"
+          type="button"
+          class="mobile-nav-link w-full sm:w-auto px-4 py-2.5 rounded-xl bg-cyan-400/15 text-cyan-300 font-mono text-xs font-semibold"
+        >
+          View ATS Resume ↗
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Active 3D Orbit / Focus Status Pill -->
+  <div id="spatial-status-pill" class="fixed top-20 left-1/2 -translate-x-1/2 z-30 hidden max-w-[92vw]">
+    <div class="glass-card rounded-full px-4 py-1.5 flex items-center gap-3 text-xs font-mono text-slate-200 border-cyan-400/40">
+      <span id="spatial-status-text" class="truncate">3D Free Orbit — Drag to rotate • Scroll to zoom • Click any crystal</span>
+      <button id="reset-camera-btn" type="button" class="text-cyan-400 hover:text-cyan-300 font-semibold shrink-0">
+        Reset View
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Layer -->
+  <main id="main-content" tabindex="-1">
+    <div id="hud-scroll-content" class="relative z-20">
+
+      <!-- 1. RECRUITER-FRIENDLY HERO SECTION (10-SECOND PROFILE CLARITY) -->
+      <section id="home" aria-labelledby="hero-heading" class="min-h-[calc(100vh-4.5rem)] flex items-center pt-10 pb-16 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Recruiter Profile Summary -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-mono text-cyan-300 border-cyan-400/25">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span>OPEN TO FULL STACK &amp; SOFTWARE DEVELOPMENT INTERNSHIPS</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <h1 id="hero-heading" class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight text-white leading-[1.05]">
+                Bhuvanesh <span class="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">P</span>
+              </h1>
+              <p class="font-display text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-100">
+                Aspiring Full Stack Developer
+              </p>
+            </div>
+
+            <!-- Core Stack Highlight Pills -->
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs" aria-label="Core technology stack">
+              <span class="px-3 py-1.5 rounded-xl bg-cyan-400/12 border border-cyan-400/30 text-cyan-200 font-medium">Java</span>
+              <span class="px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-400/30 text-blue-200 font-medium">Spring Boot</span>
+              <span class="px-3 py-1.5 rounded-xl bg-sky-400/12 border border-sky-400/30 text-sky-200 font-medium">React.js</span>
+              <span class="px-3 py-1.5 rounded-xl bg-violet-500/15 border border-violet-400/30 text-violet-200 font-medium">MERN Stack</span>
+            </div>
+
+            <!-- Concise 10-Second Natural Introduction -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6 max-w-2xl space-y-4">
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Computer Science and Engineering undergraduate at <span class="text-white font-medium">Kumaraguru College of Technology</span> (<span class="font-mono text-cyan-300">CGPA 7.53/10</span>, graduating 2028). I design and build full-stack web applications with clean REST APIs, relational and document databases, and practical machine learning integration.
+              </p>
+
+              <!-- Quick Scannable Facts -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t border-white/10 font-mono">
+                <div>
+                  <div class="text-[10px] text-slate-400 uppercase">Degree</div>
+                  <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">B.E. CSE (2028)</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-slate-400 uppercase">Location</div>
+                  <div class="text-xs sm:text-sm font-semibold text-cyan-300 mt-0.5">Coimbatore, IN</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1">
+                  <div class="text-[10px] text-slate-400 uppercase">Focus Areas</div>
+                  <div class="text-xs sm:text-sm font-semibold text-violet-300 mt-0.5">Java • React • APIs</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Action Buttons: View Projects, View Resume, GitHub -->
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                class="px-5 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 hover:from-cyan-300 hover:to-violet-400 text-slate-950 font-semibold text-sm transition-all inline-flex items-center gap-2"
+              >
+                <span>View Projects</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+
+              <button
+                id="hero-resume-btn"
+                type="button"
+                class="glass-card px-5 py-3 min-h-[44px] rounded-xl text-sm font-mono text-cyan-300 hover:text-white border-cyan-400/35 transition-colors inline-flex items-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>View Resume</span>
+              </button>
+
+              <a
+                href="https://github.com/BhuvaneshP63"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-card px-5 py-3 min-h-[44px] rounded-xl text-sm font-mono text-slate-200 hover:text-white border-white/15 transition-colors inline-flex items-center gap-2"
+              >
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Orbital Stage Clearance & Interactive Legend (Zero Overlap with Text) -->
+          <div class="lg:col-span-5 flex flex-col justify-between min-h-[240px] lg:min-h-[460px]">
+            <div class="hidden lg:block flex-1" aria-hidden="true"></div>
+            <div class="glass-card rounded-2xl p-5 max-w-md w-full lg:ml-auto space-y-3 border-violet-400/25">
+              <div class="flex items-center justify-between font-mono text-[11px]">
+                <span class="text-cyan-300 uppercase tracking-wider">Interactive 3D Architecture</span>
+                <button id="hero-stage-btn" type="button" class="text-violet-300 hover:text-white underline underline-offset-2">
+                  Inspect 3D View
+                </button>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Three-layer full-stack orbital model with four clickable project nodes. Click any 3D crystal to open its screenshot gallery and architecture overview.
+              </p>
+              <div class="grid grid-cols-3 gap-2 pt-1 font-mono text-[10px]">
+                <div class="p-2 rounded-lg bg-cyan-400/10 border border-cyan-400/20 text-cyan-200">
+                  <div class="font-semibold">Frontend</div>
+                  <div class="text-slate-400 mt-0.5">React.js UI</div>
+                </div>
+                <div class="p-2 rounded-lg bg-violet-400/10 border border-violet-400/20 text-violet-200">
+                  <div class="font-semibold">Backend</div>
+                  <div class="text-slate-400 mt-0.5">Spring / Node</div>
+                </div>
+                <div class="p-2 rounded-lg bg-blue-400/10 border border-blue-400/20 text-blue-200">
+                  <div class="font-semibold">Data &amp; ML</div>
+                  <div class="text-slate-400 mt-0.5">SQL / Mongo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROFESSIONAL ABOUT SECTION -->
+      <section id="about" aria-labelledby="about-heading" class="reveal-section py-20 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="glass-card rounded-3xl p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-4 space-y-2">
+              <div class="font-mono text-xs text-cyan-400 uppercase tracking-widest">About Me</div>
+              <h2 id="about-heading" class="font-display text-3xl sm:text-4xl font-bold text-white">
+                Engineering Practical Full-Stack Software
+              </h2>
+              <p class="font-mono text-xs text-slate-400 pt-1">
+                B.E. Computer Science &amp; Engineering • Kumaraguru College of Technology
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 space-y-4 text-sm sm:text-base text-slate-200 leading-relaxed">
+              <p>
+                I am a Computer Science and Engineering undergraduate focused on backend engineering and full-stack web development. Across my coursework and personal builds, I work primarily with <span class="text-white font-medium">Java, Spring Boot, Hibernate, React.js, and the MERN stack</span>, pairing structured relational schemas in MySQL or document models in MongoDB with clean, documented REST APIs.
+              </p>
+              <p>
+                I enjoy building applications that solve concrete operational problems—such as scoring travel corridors against weather and public-health advisories, enforcing priority-based railway berth allocation, managing municipal water complaints with role-based access control, and surfacing vehicle maintenance risks from sensor telemetry.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 font-mono text-xs">
+                <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div class="text-cyan-300 font-semibold">Backend &amp; APIs</div>
+                  <div class="text-slate-300 mt-1">Spring Boot, Hibernate, JWT security, Express.js, and RESTful service design.</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div class="text-blue-300 font-semibold">Frontend Systems</div>
+                  <div class="text-slate-300 mt-1">Responsive React.js clients, interactive workflows, and structured state handling.</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <div class="text-violet-300 font-semibold">Problem Solving</div>
+                  <div class="text-slate-300 mt-1">Data modeling, automated testing with JUnit 5/Maven, and applied ML pipelines.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TECHNICAL SKILLS SHOWCASE (EXACT 6 CATEGORIES, AUTHENTIC LOGOS, ZERO FAKE PERCENTAGES) -->
+      <section id="skills" aria-labelledby="skills-heading" class="reveal-section py-20 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-xs text-cyan-400 uppercase tracking-widest">Technical Competencies</div>
+              <h2 id="skills-heading" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
+                Skills &amp; Technologies
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 font-mono text-xs" role="group" aria-label="Filter skills by category">
+              <button type="button" data-filter="all" class="skill-filter-btn px-3 py-1.5 min-h-[36px] rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-semibold transition-all">
+                All Categories
+              </button>
+              <button type="button" data-filter="languages" class="skill-filter-btn px-3 py-1.5 min-h-[36px] rounded-xl glass-card text-slate-300 hover:text-white transition-all">
+                Languages
+              </button>
+              <button type="button" data-filter="frontend" class="skill-filter-btn px-3 py-1.5 min-h-[36px] rounded-xl glass-card text-slate-300 hover:text-white transition-all">
+                Frontend
+              </button>
+              <button type="button" data-filter="backend" class="skill-filter-btn px-3 py-1.5 min-h-[36px] rounded-xl glass-card text-slate-300 hover:text-white transition-all">
+                Backend
+              </button>
+              <button type="button" data-filter="databases" class="skill-filter-btn px-3 py-1.5 min-h-[36px] rounded-xl glass-card text-slate-300 hover:text-white transition-all">
+                Databases
+              </button>
+              <button type="button" data-filter="technologies" class="skill-filter-btn px-3 py-1.5 min-h-[36px] rounded-xl glass-card text-slate-300 hover:text-white transition-all">
+                Technologies
+              </button>
+              <button type="button" data-filter="tools" class="skill-filter-btn px-3 py-1.5 min-h-[36px] rounded-xl glass-card text-slate-300 hover:text-white transition-all">
+                Developer Tools
+              </button>
+            </div>
+          </div>
+
+          <div id="skills-bento-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- 4. EXCEPTIONAL PROJECT SHOWCASE (CLIMATEGUARD AI & THE ONE RAIL AS PRIMARY FEATURED) -->
+      <section id="projects" aria-labelledby="projects-heading" class="reveal-section py-20 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto space-y-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-xs text-violet-400 uppercase tracking-widest">Engineering Case Studies</div>
+              <h2 id="projects-heading" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
+                Featured Projects
+              </h2>
+            </div>
+            <p class="font-mono text-xs text-slate-400">
+              Click any project card to inspect its <span class="text-cyan-300">Screenshot Gallery</span>, <span class="text-blue-300">Architecture Overview</span> &amp; <span class="text-violet-300">Interactive Sandbox</span>
+            </p>
+          </div>
+
+          <!-- Primary Featured Projects (ClimateGuard AI & The One Rail) -->
+          <div class="space-y-4">
+            <div class="font-mono text-xs text-cyan-300 uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span>Primary Featured Projects</span>
+            </div>
+            <div id="primary-projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+          </div>
+
+          <!-- Additional Engineering Projects (Smart Water Complaint Management System & Vehicle Failure Prediction) -->
+          <div class="space-y-4 pt-2">
+            <div class="font-mono text-xs text-violet-300 uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+              <span>Enterprise &amp; Predictive Systems</span>
+            </div>
+            <div id="secondary-projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. INTERNSHIP EXPERIENCE -->
+      <section id="experience" aria-labelledby="experience-heading" class="reveal-section py-20 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto space-y-8">
+          <div>
+            <div class="font-mono text-xs text-cyan-400 uppercase tracking-widest">Practical Experience</div>
+            <h2 id="experience-heading" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
+              Internship Experience
+            </h2>
+          </div>
+
+          <article class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+                    Social Internship – Health and Education
+                  </h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-cyan-400/15 border border-cyan-400/35 font-mono text-[11px] text-cyan-200">
+                    Completed Internship
+                  </span>
+                </div>
+                <p class="font-mono text-xs text-slate-300">Coimbatore, India • June 2025 (6 Days)</p>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-4xl">
+              Conducted on-site assessments of school safety and student accessibility challenges in Coimbatore, translating field observations into five structured technology-enabled solution proposals:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 font-mono text-xs">
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-slate-100">
+                <div class="text-cyan-300 text-[10px] mb-1">01</div>
+                Digital health records
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-slate-100">
+                <div class="text-blue-300 text-[10px] mb-1">02</div>
+                Emergency alerts
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-slate-100">
+                <div class="text-violet-300 text-[10px] mb-1">03</div>
+                Assistive technology
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-slate-100">
+                <div class="text-cyan-300 text-[10px] mb-1">04</div>
+                Training simulations
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-slate-100">
+                <div class="text-violet-300 text-[10px] mb-1">05</div>
+                AI monitoring
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. EDUCATION TIMELINE -->
+      <section id="education" aria-labelledby="education-heading" class="reveal-section py-20 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto space-y-8">
+          <div>
+            <div class="font-mono text-xs text-blue-400 uppercase tracking-widest">Academic Background</div>
+            <h2 id="education-heading" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
+              Education
+            </h2>
+          </div>
+
+          <div class="relative pl-6 sm:pl-8 border-l-2 border-cyan-400/35 space-y-6">
+            <!-- B.E. CSE -->
+            <article class="relative glass-card rounded-2xl p-6 sm:p-7">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-cyan-400 border-4 border-navyDeep" aria-hidden="true"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-400/12 border border-cyan-400/30 text-cyan-200">UNDERGRADUATE • EXPECTED 2028</span>
+                <span class="text-cyan-300 font-semibold">CGPA: 7.53 / 10</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-3">
+                Kumaraguru College of Technology, Coimbatore
+              </h3>
+              <p class="text-sm text-slate-200 mt-1">
+                Bachelor of Engineering (B.E.) in Computer Science and Engineering
+              </p>
+              <p class="font-mono text-xs text-slate-400 mt-2">
+                Relevant Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming (Java &amp; C++), Database Management Systems (SQL), Computer Architecture, Machine Learning.
+              </p>
+            </article>
+
+            <!-- Class XII -->
+            <article class="relative glass-card rounded-2xl p-6">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-blue-500 border-4 border-navyDeep" aria-hidden="true"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-400/30 text-blue-200">HIGHER SECONDARY (CLASS XII)</span>
+                <span class="text-white font-semibold">Score: 84.83%</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-2.5">
+                Senior Secondary Education (Class XII)
+              </h3>
+            </article>
+
+            <!-- Class X -->
+            <article class="relative glass-card rounded-2xl p-6">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-violet-500 border-4 border-navyDeep" aria-hidden="true"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-400/30 text-violet-200">SECONDARY SCHOOL (CLASS X)</span>
+                <span class="text-white font-semibold">Score: 85.6%</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-2.5">
+                Secondary School Education (Class X)
+              </h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CERTIFICATIONS (AUTHENTIC ISSUER LOGOS & VERIFIED LINKS) -->
+      <section id="certifications" aria-labelledby="certifications-heading" class="reveal-section py-20 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto space-y-8">
+          <div>
+            <div class="font-mono text-xs text-violet-400 uppercase tracking-widest">Verified Assessments &amp; Simulations</div>
+            <h2 id="certifications-heading" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
+              Certifications
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- HackerRank Java (Basic) -->
+            <article class="glass-card tilt-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none">
+                      <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#34d399" stroke-width="1.8" />
+                      <path d="M9 8v8M15 8v8M9 12h6" stroke="#34d399" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <span class="font-mono text-[11px] text-slate-400">HackerRank</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-white">Java (Basic)</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Verified skill certification covering core Java classes, data structures, inheritance, exception handling, and algorithmic problem solving.
+                </p>
+              </div>
+              <a
+                href="https://www.hackerrank.com/skills-verification/java_basic"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-between px-3.5 py-2.5 min-h-[40px] rounded-xl bg-white/[0.04] hover:bg-cyan-400/15 border border-white/10 hover:border-cyan-400/35 font-mono text-xs text-cyan-300 transition-colors"
+              >
+                <span>HackerRank Verification Portal</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <!-- HackerRank Python (Basic) -->
+            <article class="glass-card tilt-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none">
+                      <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#34d399" stroke-width="1.8" />
+                      <path d="M9 8v8M15 8v8M9 12h6" stroke="#34d399" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <span class="font-mono text-[11px] text-slate-400">HackerRank</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-white">Python (Basic)</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Verified skill certification covering Python scalar types, operators, control flow, collections, functions, and modular scripting.
+                </p>
+              </div>
+              <a
+                href="https://www.hackerrank.com/skills-verification/python_basic"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-between px-3.5 py-2.5 min-h-[40px] rounded-xl bg-white/[0.04] hover:bg-cyan-400/15 border border-white/10 hover:border-cyan-400/35 font-mono text-xs text-cyan-300 transition-colors"
+              >
+                <span>HackerRank Verification Portal</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <!-- Deloitte Technology Job Simulation -->
+            <article class="glass-card tilt-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none">
+                      <path d="M7 5h4.5a6.5 6.5 0 010 13H7V5z" stroke="#60a5fa" stroke-width="2" />
+                      <circle cx="18.5" cy="17.5" r="1.8" fill="#4ade80" />
+                    </svg>
+                  </div>
+                  <span class="font-mono text-[11px] text-slate-400">Deloitte • Forage</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-white">Deloitte Technology Job Simulation</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Completed practical enterprise software engineering tasks covering coding implementation, data analysis, and technology solution proposal.
+                </p>
+              </div>
+              <a
+                href="https://www.theforage.com/simulations/deloitte-au/technology-ud4o"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-between px-3.5 py-2.5 min-h-[40px] rounded-xl bg-white/[0.04] hover:bg-violet-500/15 border border-white/10 hover:border-violet-400/35 font-mono text-xs text-violet-300 transition-colors"
+              >
+                <span>Forage Program Overview</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. PRIVACY-SAFE CONTACT SECTION (NO FAKE FORM SUBMISSIONS) -->
+      <section id="contact" aria-labelledby="contact-heading" class="reveal-section py-20 pb-28 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="glass-card rounded-3xl p-6 sm:p-10 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
+              <div>
+                <div class="font-mono text-xs text-cyan-400 uppercase tracking-widest">Contact</div>
+                <h2 id="contact-heading" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
+                  Get in Touch
+                </h2>
+                <p class="text-sm sm:text-base text-slate-300 mt-2 max-w-2xl">
+                  Available for Full Stack Developer and Software Development internships. Reach out directly via email or connect on GitHub and LinkedIn.
+                </p>
+              </div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cyan-400/10 border border-cyan-400/25 font-mono text-xs text-cyan-200 w-fit shrink-0">
+                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                <span>Coimbatore, Tamil Nadu, India</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
+              <!-- Direct Email -->
+              <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="text-[10px] text-slate-400 uppercase">Email Address</div>
+                  <div class="text-slate-100 break-all mt-1.5 font-medium">bhuvaneshp0609@gmail.com</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a
+                    href="mailto:bhuvaneshp0609@gmail.com?subject=Internship%20%2F%20Software%20Developer%20Opportunity%20%E2%80%94%20Bhuvanesh%20P"
+                    class="flex-1 text-center px-3 py-2 min-h-[38px] rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold transition-colors"
+                  >
+                    Open Mail App
+                  </a>
+                  <button
+                    id="footer-copy-email"
+                    type="button"
+                    class="px-3 py-2 min-h-[38px] rounded-xl bg-white/[0.08] hover:bg-white/15 text-slate-200 transition-colors"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- Verified GitHub -->
+              <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="text-[10px] text-slate-400 uppercase">GitHub Profile</div>
+                  <div class="text-cyan-300 mt-1.5 font-medium">github.com/BhuvaneshP63</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a
+                    href="https://github.com/BhuvaneshP63"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 text-center px-3 py-2 min-h-[38px] rounded-xl bg-white/[0.08] hover:bg-cyan-400/20 text-white hover:text-cyan-200 transition-colors"
+                  >
+                    Visit GitHub ↗
+                  </a>
+                  <button
+                    type="button"
+                    data-copy-text="https://github.com/BhuvaneshP63"
+                    data-copy-label="Copied GitHub profile URL"
+                    class="copy-trigger px-3 py-2 min-h-[38px] rounded-xl bg-white/[0.08] hover:bg-white/15 text-slate-200 transition-colors"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- Verified LinkedIn -->
+              <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="text-[10px] text-slate-400 uppercase">LinkedIn Profile</div>
+                  <div class="text-violet-300 truncate mt-1.5 font-medium">in/bhuvanesh-p-5255b3340</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a
+                    href="https://linkedin.com/in/bhuvanesh-p-5255b3340"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 text-center px-3 py-2 min-h-[38px] rounded-xl bg-white/[0.08] hover:bg-violet-500/20 text-white hover:text-violet-200 transition-colors"
+                  >
+                    Visit LinkedIn ↗
+                  </a>
+                  <button
+                    type="button"
+                    data-copy-text="https://linkedin.com/in/bhuvanesh-p-5255b3340"
+                    data-copy-label="Copied LinkedIn profile URL"
+                    class="copy-trigger px-3 py-2 min-h-[38px] rounded-xl bg-white/[0.08] hover:bg-white/15 text-slate-200 transition-colors"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- Printable ATS Resume -->
+              <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="text-[10px] text-slate-400 uppercase">Resume</div>
+                  <div class="text-slate-100 mt-1.5 font-medium">Privacy-Safe ATS Resume</div>
+                </div>
+                <button
+                  id="footer-resume-btn"
+                  type="button"
+                  class="w-full px-3 py-2 min-h-[38px] rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-semibold transition-colors"
+                >
+                  Preview &amp; Save PDF
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Back-to-Top Floating Button -->
+  <button
+    id="back-to-top-btn"
+    type="button"
+    aria-label="Back to top"
+    class="fixed bottom-20 right-4 sm:right-6 z-40 hidden p-3 min-w-[44px] min-h-[44px] rounded-2xl glass-card border-cyan-400/35 text-cyan-300 hover:text-white shadow-xl transition-all"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Bottom Quick-Action Dock -->
+  <div id="bottom-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 px-3 max-w-full">
+    <div class="glass-card rounded-2xl px-2.5 py-1.5 flex items-center gap-1.5 sm:gap-2 font-mono text-xs shadow-2xl border-white/15">
+      <button
+        id="dock-orbit-btn"
+        type="button"
+        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-white/[0.05] hover:bg-cyan-400/20 text-slate-200 hover:text-cyan-300 flex items-center gap-1.5 transition-all"
+      >
+        <span id="dock-orbit-dot" class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        <span id="dock-orbit-label">Scroll-Sync</span>
+      </button>
+
+      <button
+        id="dock-stage-btn"
+        type="button"
+        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-white/[0.05] hover:bg-violet-400/20 text-slate-200 hover:text-violet-300 transition-all"
+      >
+        <span id="dock-stage-label">3D View</span>
+      </button>
+
+      <button
+        id="dock-power-btn"
+        type="button"
+        class="px-2.5 py-1.5 min-h-[36px] rounded-xl bg-white/[0.05] hover:bg-cyan-400/20 text-slate-300 hover:text-cyan-300 hidden sm:inline-flex items-center transition-all"
+        title="Toggle 3D Rendering Quality"
+      >
+        <span id="dock-power-label">3D: High</span>
+      </button>
+
+      <div class="w-px h-4 bg-white/10" aria-hidden="true"></div>
+
+      <button
+        id="dock-cmd-btn"
+        type="button"
+        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 transition-all"
+      >
+        ⌘K Search
+      </button>
+
+      <button
+        id="dock-email-btn"
+        type="button"
+        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 hidden sm:inline-flex items-center transition-all"
+      >
+        Copy Email
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Project Details Modal (Screenshot Gallery + Case Study & Architecture + Sandbox) -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md"
+  >
+    <div class="glass-card rounded-3xl max-w-4xl w-full p-6 sm:p-8 border-cyan-400/35 space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div id="modal-subtitle" class="font-mono text-xs text-cyan-400 uppercase">Project Case Study</div>
+          <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Project Title</h3>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Close project details modal"
+          class="px-3 py-1.5 min-h-[36px] rounded-xl bg-white/[0.06] hover:bg-white/15 font-mono text-xs text-slate-200"
+        >
+          ESC ✕
+        </button>
+      </div>
+
+      <p id="modal-desc" class="text-sm text-slate-200 leading-relaxed"></p>
+
+      <!-- Modal Navigation Tabs -->
+      <div class="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3 font-mono text-xs" role="tablist">
+        <button id="tab-gallery-btn" role="tab" aria-selected="true" type="button" class="px-3.5 py-2 min-h-[38px] rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-semibold transition-all">
+          Screenshot Gallery
+        </button>
+        <button id="tab-arch-btn" role="tab" aria-selected="false" type="button" class="px-3.5 py-2 min-h-[38px] rounded-xl bg-white/[0.05] text-slate-300 hover:text-white transition-all">
+          Case Study &amp; Architecture
+        </button>
+        <button id="tab-sandbox-btn" role="tab" aria-selected="false" type="button" class="px-3.5 py-2 min-h-[38px] rounded-xl bg-white/[0.05] text-slate-300 hover:text-white transition-all">
+          Interactive Sandbox
+        </button>
+      </div>
+
+      <!-- Tab 1: Screenshot Gallery -->
+      <div id="modal-tab-gallery" class="space-y-4"></div>
+
+      <!-- Tab 2: Case Study & Architecture Overview -->
+      <div id="modal-tab-arch" class="hidden space-y-4"></div>
+
+      <!-- Tab 3: Interactive Architecture Sandbox -->
+      <div id="modal-tab-sandbox" class="hidden space-y-4"></div>
+
+      <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5" id="modal-tech"></div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a id="modal-demo" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-2.5 rounded-xl bg-cyan-400/15 text-cyan-300 font-mono text-xs">Live Demo &#8599;</a>
+          <button
+            id="modal-focus-3d"
+            type="button"
+            class="px-4 py-2.5 min-h-[40px] rounded-xl bg-white/[0.06] hover:bg-violet-500/20 border border-white/10 font-mono text-xs text-violet-300 transition-colors"
+          >
+            Focus 3D Node →
+          </button>
+          <a
+            id="modal-github"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 min-h-[40px] rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono text-xs font-semibold transition-colors inline-flex items-center"
+          >
+            GitHub Repository ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cmd+K Command Palette -->
+  <div
+    id="command-palette"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Quick Navigation Command Palette"
+    class="fixed inset-0 z-50 hidden items-start justify-center pt-20 sm:pt-24 p-4 bg-slate-950/85 backdrop-blur-md"
+  >
+    <div class="glass-card rounded-2xl max-w-xl w-full overflow-hidden border-cyan-400/40 shadow-2xl">
+      <div class="p-3.5 border-b border-white/10 flex items-center gap-3">
+        <span class="font-mono text-xs text-cyan-400 font-semibold">⌘K</span>
+        <input
+          id="cmd-input"
+          type="text"
+          aria-label="Search portfolio sections and projects"
+          placeholder="Jump to section, project gallery, interactive sandbox, or resume..."
+          class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
+        />
+        <button id="close-cmd-btn" type="button" class="font-mono text-[11px] text-slate-400 hover:text-white">ESC</button>
+      </div>
+      <div id="cmd-results" class="max-h-80 overflow-y-auto p-2 space-y-1 font-mono text-xs"></div>
+      <div class="px-4 py-2 border-t border-white/10 flex items-center justify-between font-mono text-[10px] text-slate-400">
+        <span>↑↓ Navigate • Enter Open</span>
+        <span>Bhuvanesh P</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy-Safe Printable ATS Resume Modal -->
+  <div
+    id="ats-resume-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="ATS Resume Preview"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-md"
+  >
+    <div id="ats-resume-sheet" class="bg-white text-slate-900 rounded-2xl max-w-3xl w-full p-6 sm:p-10 shadow-2xl max-h-[92vh] overflow-y-auto space-y-5">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+        <span class="font-mono text-xs text-slate-500">Privacy-Safe ATS Resume Preview</span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-2 min-h-[38px] rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-semibold transition-colors"
+          >
+            Print / Save as PDF
+          </button>
+          <a href="./assets/Bhuvanesh-P.pdf" download class="text-xs font-semibold underline">Download PDF</a>
+          <button
+            id="close-resume-btn" 
+            type="button"
+            class="px-3 py-2 min-h-[38px] rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-mono text-xs transition-colors"
+          >
+            Close ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="border-b-2 border-slate-900 pb-3">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">BHUVANESH P</h2>
+        <p class="text-sm font-semibold text-slate-700 mt-0.5">Aspiring Full Stack Developer | Java, Spring Boot &amp; React.js | CSE Undergraduate</p>
+        <p class="text-xs text-slate-600 mt-1">
+          Coimbatore, Tamil Nadu &nbsp;|&nbsp; bhuvaneshp0609@gmail.com
+        </p>
+        <p class="text-xs text-slate-600 mt-0.5">
+          linkedin.com/in/bhuvanesh-p-5255b3340 &nbsp;|&nbsp; github.com/BhuvaneshP63
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1">Summary</h3>
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed mt-1.5">
+          Computer Science and Engineering undergraduate (CGPA 7.53/10, expected 2028) with hands-on experience building full-stack applications using Java, Spring Boot, Hibernate, React.js, Node.js, Express.js, MySQL, MongoDB, and REST APIs. Seeking Full Stack Developer and Software Development internship opportunities.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1">Education</h3>
+        <div class="mt-1.5 flex flex-wrap justify-between items-baseline text-xs sm:text-sm">
+          <span class="font-bold text-slate-900">Kumaraguru College of Technology, Coimbatore</span>
+          <span class="text-slate-600 font-medium">Expected 2028</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-800">
+          B.E. Computer Science and Engineering &nbsp;|&nbsp; CGPA: 7.53/10 &nbsp;|&nbsp; Class XII: 84.83% &nbsp;|&nbsp; Class X: 85.6%
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1">Technical Skills</h3>
+        <div class="mt-1.5 space-y-1 text-xs sm:text-sm text-slate-800">
+          <p><span class="font-semibold text-slate-950">Programming Languages:</span> Java, Python, JavaScript</p>
+          <p><span class="font-semibold text-slate-950">Frontend:</span> HTML, CSS, React.js</p>
+          <p><span class="font-semibold text-slate-950">Backend:</span> Spring Boot, Spring, Hibernate, Node.js, Express.js</p>
+          <p><span class="font-semibold text-slate-950">Databases:</span> MySQL, MongoDB</p>
+          <p><span class="font-semibold text-slate-950">Technologies:</span> REST APIs, Machine Learning</p>
+          <p><span class="font-semibold text-slate-950">Developer Tools:</span> Git, GitHub, Postman</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1">Projects</h3>
+        <div class="mt-2 space-y-3 text-xs sm:text-sm text-slate-800">
+          <div>
+            <div class="flex flex-wrap justify-between font-bold text-slate-950">
+              <span>ClimateGuard AI &nbsp;|&nbsp; <span class="font-normal text-slate-600">React.js, Spring Boot, Flask</span></span>
+              <span class="font-normal text-xs text-slate-600">github.com/BhuvaneshP63/climate-guard-ai</span>
+            </div>
+            <ul class="list-disc pl-5 mt-0.5 space-y-0.5">
+              <li>Developed a Tamil Nadu route planner using road routing, heat and flood forecasts and public-health notices; weighted route score (climate 70%, distance 20%, duration 10%).</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap justify-between font-bold text-slate-950">
+              <span>The One Rail &nbsp;|&nbsp; <span class="font-normal text-slate-600">React.js, Node.js, Express.js, MongoDB</span></span>
+              <span class="font-normal text-xs text-slate-600">github.com/BhuvaneshP63/the-one-rail</span>
+            </div>
+            <ul class="list-disc pl-5 mt-0.5 space-y-0.5">
+              <li>Engineered a MERN train-reservation app: train search, visual coach layouts, seat/berth selection, simulated PNR and PDF tickets; berth allocation for 3 passenger priority categories.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap justify-between font-bold text-slate-950">
+              <span>Smart Water Complaint Management System &nbsp;|&nbsp; <span class="font-normal text-slate-600">Spring Boot, Hibernate, MySQL, React.js, JWT, Maven</span></span>
+              <span class="font-normal text-xs text-slate-600">github.com/BhuvaneshP63/smart-water-complaint-system</span>
+            </div>
+            <ul class="list-disc pl-5 mt-0.5 space-y-0.5">
+              <li>Built a full-stack complaint management system: Spring Boot REST API with Hibernate and MySQL, and a React (Vite) client for citizens, workers and admins.</li>
+              <li>Implemented status tracking, worker assignment with completion proof, feedback, analytics and overdue escalation; added JWT security, validated image uploads and backend tests (Maven).</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap justify-between font-bold text-slate-950">
+              <span>Vehicle Failure Prediction &nbsp;|&nbsp; <span class="font-normal text-slate-600">Python, Streamlit, Machine Learning</span></span>
+              <span class="font-normal text-xs text-slate-600">github.com/BhuvaneshP63/Vehicle-Failure-Prediction</span>
+            </div>
+            <ul class="list-disc pl-5 mt-0.5 space-y-0.5">
+              <li>Created FleetScope, a Streamlit maintenance dashboard with an ingestion API and an ML failure model trained on the AI4I dataset; added model evaluation and workflow tests.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1">Internship Experience</h3>
+        <div class="mt-1.5 text-xs sm:text-sm text-slate-800">
+          <div class="flex flex-wrap justify-between font-bold text-slate-950">
+            <span>Social Internship – Health and Education (Completed)</span>
+            <span class="font-normal text-slate-600">Coimbatore, India | Jun 2025 (6 days)</span>
+          </div>
+          <ul class="list-disc pl-5 mt-0.5">
+            <li>Assessed school safety and accessibility challenges; proposed 5 solutions (digital health records, emergency alerts, assistive technology, training simulations, AI monitoring).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1">Certifications</h3>
+        <p class="text-xs sm:text-sm text-slate-800 mt-1.5">
+          Java (Basic) – HackerRank &nbsp;|&nbsp; Python (Basic) – HackerRank &nbsp;|&nbsp; Deloitte Technology Job Simulation
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main ES Module -->
+  <script type="module">
+    let THREE, OrbitControls, clock, tempVec;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+    // =========================================================================
+    // 1. AUTHENTIC TECHNOLOGY BRAND LOGOS & EXACT 6 SKILL CATEGORIES
+    // =========================================================================
+    const TECH_LOGOS = {
+      Java: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M8 17c3 1 8 1 9-1M7 14c3.5 1 8.5 1 10-.5M12 3c1.5 2-2 3.5 0 5.5M15 4c1 1.5-1.5 2.5 0 4" stroke="#f97316" stroke-width="1.8" stroke-linecap="round"/><path d="M6 19.5h12" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      Python: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M12 3c-3.5 0-3.5 1.5-3.5 3.5V8h4v1H6.5C4.5 9 4 10.5 4 12.5S4.5 16 6.5 16H8v-2c0-1.5 1-2.5 2.5-2.5h4c1.2 0 2-.8 2-2V6.5C16.5 4.5 15.5 3 12 3z" fill="#38bdf8"/><path d="M12 21c3.5 0 3.5-1.5 3.5-3.5V16h-4v-1h6c2 0 2.5-1.5 2.5-3.5S19.5 8 17.5 8H16v2c0 1.5-1 2.5-2.5 2.5h-4c-1.2 0-2 .8-2 2v3c0 2 1 3.5 4.5 3.5z" fill="#facc15"/></svg>`,
+      JavaScript: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="#facc15"/><path d="M10.5 10v5.2c0 1.3-.7 1.8-1.8 1.8-.8 0-1.3-.4-1.6-1M13.5 15.6c.4.7 1.1 1.2 2.2 1.2 1.1 0 1.8-.5 1.8-1.4 0-.9-.7-1.2-1.8-1.7l-.6-.3c-1-.4-1.6-.9-1.6-1.9 0-1 .8-1.7 2-1.7.9 0 1.5.3 1.9 1" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>`,
+      HTML: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3z" fill="#f97316"/><path d="M16 7.5H8.5l.3 3.5h6.7l-.5 5-3 .9-3-.9-.2-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      CSS: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3z" fill="#38bdf8"/><path d="M8 7.5h8l-.4 3.5H9.5m6 0l-.5 5-3 .9-3-.9-.2-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      'React.js': `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="#22d3ee"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="#22d3ee" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" stroke="#22d3ee" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" stroke="#22d3ee" stroke-width="1.5"/></svg>`,
+      'Spring Boot': `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#22c55e" fill-opacity="0.2" stroke="#4ade80" stroke-width="1.7"/><path d="M12 7v5M9 9.5a4.5 4.5 0 1 0 6 0" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      Spring: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M19.5 4.5C15 4 7 6.5 5 14c-1 3.8 1.8 6 5.5 5.5 6.5-.8 10-7.5 9-15z" fill="#22c55e" fill-opacity="0.22" stroke="#4ade80" stroke-width="1.7"/><path d="M7.5 17.5C11 14 14.5 11 18.5 7.5" stroke="#4ade80" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+      Hibernate: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><polygon points="7,4 13,4 10,10 4,10" fill="#a78bfa"/><polygon points="14,14 20,14 17,20 11,20" fill="#c4b5fd"/><polygon points="10,10 14,14 11,20 7,14" fill="#7c3aed"/></svg>`,
+      'Node.js': `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><polygon points="12,2.5 20.5,7.5 20.5,16.5 12,21.5 3.5,16.5 3.5,7.5" fill="#22c55e" fill-opacity="0.2" stroke="#4ade80" stroke-width="1.7"/><path d="M9.5 15V9l5 6V9" stroke="#4ade80" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      'Express.js': `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4" stroke="#cbd5e1" stroke-width="1.6"/><path d="M7 12h4.5c0-1.6-1-2.5-2.2-2.5S7 10.5 7 12s1 2.5 2.4 2.5c.8 0 1.4-.3 1.8-.8M13.5 9.5l3.5 5M17 9.5l-3.5 5" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      MySQL: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M4 16c2-5 6-8 11-8 2.5 0 4.2 1.2 5 3-1.8-.2-3 .5-3.5 1.8 1.5.5 2.2 1.5 2 3.2-2.5-1.5-5.5-1.8-9-.5-2 .7-3.8.7-5.5.5z" stroke="#38bdf8" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+      MongoDB: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M12 2.5c3.5 4.2 5 7.5 5 11.2 0 3.3-2.1 5.6-5 6.8-2.9-1.2-5-3.5-5-6.8 0-3.7 1.5-7 5-11.2z" fill="#22c55e" fill-opacity="0.25" stroke="#4ade80" stroke-width="1.7"/><path d="M12 7v14.5" stroke="#4ade80" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      'REST APIs': `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="2.5" stroke="#22d3ee" stroke-width="1.7"/><circle cx="19" cy="6" r="2.5" stroke="#a78bfa" stroke-width="1.7"/><circle cx="19" cy="18" r="2.5" stroke="#22d3ee" stroke-width="1.7"/><path d="M7.5 11l9-4M7.5 13l9 4" stroke="#94a3b8" stroke-width="1.6"/></svg>`,
+      'Machine Learning': `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><circle cx="6" cy="7" r="2" stroke="#22d3ee" stroke-width="1.6"/><circle cx="6" cy="17" r="2" stroke="#22d3ee" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" stroke="#a78bfa" stroke-width="1.6"/><circle cx="18" cy="7" r="2" stroke="#38bdf8" stroke-width="1.6"/><circle cx="18" cy="17" r="2" stroke="#38bdf8" stroke-width="1.6"/><path d="M7.8 8.2l2.6 2.4M7.8 15.8l2.6-2.4M13.6 10.6l2.6-2.4M13.6 13.4l2.6 2.4" stroke="#94a3b8" stroke-width="1.4"/></svg>`,
+      Git: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" transform="rotate(45 12 12)" fill="#f97316" fill-opacity="0.2" stroke="#fb923c" stroke-width="1.7"/><circle cx="12" cy="8.5" r="1.5" fill="#fb923c"/><circle cx="12" cy="15.5" r="1.5" fill="#fb923c"/><circle cx="15.5" cy="12" r="1.5" fill="#fb923c"/><path d="M12 10v4M12 10.5l2.5 1.2" stroke="#fb923c" stroke-width="1.5"/></svg>`,
+      GitHub: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 fill-slate-100" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`,
+      Postman: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#f97316" fill-opacity="0.22" stroke="#fb923c" stroke-width="1.7"/><path d="M8.5 14.5L15.5 8.5M12.5 8.5h3v3" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      Flask: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M9 4h6M10 4v5l-4.5 8.5A1.5 1.5 0 006.8 20h10.4a1.5 1.5 0 001.3-2.5L14 9V4" stroke="#cbd5e1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      JWT: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="#050816" stroke="#22d3ee" stroke-width="1.6"/></svg>`,
+      Maven: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M4 18V6l4.5 7L13 6v12M16.5 18v-6.5c0-1.2.8-2 2-2s1.5.8 1.5 2V18" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      Streamlit: `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true"><path d="M12 4l8 5-8 11L4 9l8-5z" fill="#fb7185" fill-opacity="0.22" stroke="#fb7185" stroke-width="1.7"/><path d="M4 9l8 4 8-4" stroke="#fb7185" stroke-width="1.5"/></svg>`
+    };
+
+    const SKILL_CATEGORIES = [
+      {
+        id: 'languages',
+        title: 'Programming Languages',
+        accent: 'text-cyan-300',
+        ringIndex: 1,
+        skills: ['Java', 'Python', 'JavaScript']
+      },
+      {
+        id: 'frontend',
+        title: 'Frontend',
+        accent: 'text-sky-300',
+        ringIndex: 0,
+        skills: ['HTML', 'CSS', 'React.js']
+      },
+      {
+        id: 'backend',
+        title: 'Backend',
+        accent: 'text-violet-300',
+        ringIndex: 1,
+        skills: ['Spring Boot', 'Spring', 'Hibernate', 'Node.js', 'Express.js']
+      },
+      {
+        id: 'databases',
+        title: 'Databases',
+        accent: 'text-blue-300',
+        ringIndex: 2,
+        skills: ['MySQL', 'MongoDB']
+      },
+      {
+        id: 'technologies',
+        title: 'Technologies',
+        accent: 'text-cyan-300',
+        ringIndex: 2,
+        skills: ['REST APIs', 'Machine Learning']
+      },
+      {
+        id: 'tools',
+        title: 'Developer Tools',
+        accent: 'text-violet-300',
+        ringIndex: 2,
+        skills: ['Git', 'GitHub', 'Postman']
+      }
+    ];
+
+    // =========================================================================
+    // 2. FEATURED PROJECTS DATA (PRIMARY & SECONDARY, ACCURATE CONTENT ONLY)
+    // =========================================================================
+    const PROJECTS = [
+      {
+        id: 'climateguard',
+        featuredTier: 'primary',
+        code: 'PRIMARY FEATURED • FULL-STACK + ML',
+        title: 'ClimateGuard AI',
+        tagline: 'Tamil Nadu Climate-Aware Route Planner',
+        ringIndex: 1,
+        colorNum: 0x22d3ee,
+        accentHex: '#22d3ee',
+        github: 'https://github.com/BhuvaneshP63/climate-guard-ai',
+        liveDemo: 'https://climateguard-q7az.onrender.com/route',
+        stack: ['React.js', 'Spring Boot', 'Flask'],
+        overview:
+          'Developed a Tamil Nadu route planner combining road routing, heat and flood forecasts, and public-health notices with a weighted route score (climate 70%, distance 20%, duration 10%).',
+        problem:
+          'Standard navigation tools optimize purely for shortest distance or travel time, overlooking regional extreme heat advisories, flood risks, and public-health warnings across Tamil Nadu corridors.',
+        solution:
+          'Engineered a multi-service route evaluation system integrating road routing with weather/flood forecasts and public-health notices to rank safer route alternatives.',
+        contributions:
+          'Designed the Spring Boot orchestration API, connected the Flask forecast/scoring pipeline, and built the React.js interface displaying weighted route comparisons.',
+        challengesAndSolutions:
+          'Balancing route safety against practical travel time required normalizing heterogeneous climate, distance, and duration inputs into a transparent 70% climate / 20% distance / 10% duration scoring model.',
+        features: [
+          'Weighted multi-criteria route scoring (70% climate, 20% distance, 10% duration)',
+          'Integration of heat forecasts, flood advisories, and public-health notices for Tamil Nadu',
+          'React.js frontend backed by Spring Boot and Flask microservices'
+        ],
+        screenshots: [
+          {
+            file: 'climateguard-route-map.png',
+            alt: 'ClimateGuard AI Tamil Nadu weighted route planner interface',
+            caption: '01 // Weighted Route Planner & Climate Risk Comparison'
+          },
+          {
+            file: 'climateguard-advisory.png',
+            alt: 'ClimateGuard AI heat, flood forecast, and public-health notice view',
+            caption: '02 // Forecast & Public-Health Advisory Breakdown'
+          }
+        ],
+        architectureSummary:
+          'React.js client queries the Spring Boot backend, which combines road routing geometry with Flask climate/flood hazard evaluations and public-health notices to return ranked routes.',
+        sandboxHtml: `
+          <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4 font-mono text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-cyan-300 font-semibold">TAMIL NADU CORRIDOR ROUTE SIMULATOR</span>
+              <span class="text-slate-400">Weights: 70% Climate • 20% Distance • 10% Duration</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="cg-corridor" class="text-[11px] text-slate-300 block mb-1">Origin → Destination Corridor</label>
+                <select id="cg-corridor" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-slate-100">
+                  <option value="chennai-coimbatore">Chennai → Coimbatore</option>
+                  <option value="madurai-trichy">Madurai → Tiruchirappalli</option>
+                  <option value="salem-chennai">Salem → Chennai</option>
+                </select>
+              </div>
+              <div>
+                <label for="cg-hazard" class="text-[11px] text-slate-300 block mb-1">Forecast Hazard Condition</label>
+                <select id="cg-hazard" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-slate-100">
+                  <option value="normal">Moderate Weather Advisory</option>
+                  <option value="heatwave">High Heat Forecast Notice</option>
+                  <option value="flood">Flood Forecast Advisory</option>
+                </select>
+              </div>
+            </div>
+            <div id="cg-output" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
+          </div>
+        `
+      },
+      {
+        id: 'theonerail',
+        featuredTier: 'primary',
+        code: 'PRIMARY FEATURED • MERN STACK',
+        title: 'The One Rail',
+        tagline: 'Priority-Aware Train Reservation & Ticketing System',
+        ringIndex: 1,
+        colorNum: 0x8b5cf6,
+        accentHex: '#a78bfa',
+        github: 'https://github.com/BhuvaneshP63/the-one-rail',
+        liveDemo: 'https://the-one-rail.vercel.app/',
+        stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+        overview:
+          'Engineered a MERN train-reservation application featuring train search, visual coach layouts, interactive seat/berth selection, simulated PNR generation, PDF tickets, and berth allocation across 3 passenger priority categories.',
+        problem:
+          'Conventional ticket booking interfaces often obscure coach-level berth geometry and require manual seat hunting for passengers with priority accommodation needs.',
+        solution:
+          'Built a full-stack MERN reservation platform with visual coach maps, structured berth allocation across 3 passenger priority categories, simulated PNR tracking, and PDF ticket generation.',
+        contributions:
+          'Implemented the Express.js and MongoDB booking APIs, built the React.js visual coach layout and berth selection UI, and developed the 3-tier priority allocation and PDF ticket workflow.',
+        challengesAndSolutions:
+          'Mapping visual coach seat grids to backend berth availability and applying allocation rules across 3 passenger priority categories without seat conflicts in MongoDB.',
+        features: [
+          'Train search with interactive visual coach layouts and seat/berth selection',
+          'Automated berth allocation supporting 3 passenger priority categories',
+          'Simulated PNR generation and downloadable PDF e-tickets'
+        ],
+        screenshots: [
+          {
+            file: 'theonerail-coach-layout.png',
+            alt: 'The One Rail visual train coach layout and berth selection interface',
+            caption: '01 // Visual Coach Layout & Interactive Berth Selection'
+          },
+          {
+            file: 'theonerail-pnr-ticket.png',
+            alt: 'The One Rail PNR confirmation and generated PDF ticket view',
+            caption: '02 // Priority Berth Allocation & PDF Ticket Summary'
+          }
+        ],
+        architectureSummary:
+          'React.js frontend communicates with Node.js and Express.js REST endpoints backed by MongoDB collections for train schedules, coach berth states, priority rules, and PNR ticket records.',
+        sandboxHtml: `
+          <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4 font-mono text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-violet-300 font-semibold">PRIORITY BERTH &amp; PNR SIMULATOR</span>
+              <span class="text-slate-400">3 Passenger Priority Categories</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="rail-priority" class="text-[11px] text-slate-300 block mb-1">Passenger Priority Category</label>
+                <select id="rail-priority" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-slate-100">
+                  <option value="senior">Priority Category 1 (Lower Berth Preference)</option>
+                  <option value="family">Priority Category 2 (Adjacent Bay Allocation)</option>
+                  <option value="general">Priority Category 3 (Standard Berth Allocation)</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <button id="rail-book-btn" type="button" class="w-full py-2 px-4 min-h-[38px] rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-semibold transition-colors">
+                  Simulate Allocation &amp; PNR
+                </button>
+              </div>
+            </div>
+            <div id="rail-output" class="p-3.5 rounded-xl bg-slate-900/90 border border-white/10 text-slate-200"></div>
+          </div>
+        `
+      },
+      {
+        id: 'smartwater',
+        featuredTier: 'secondary',
+        code: 'JAVA SPRING FULL-STACK',
+        title: 'Smart Water Complaint Management System',
+        tagline: 'Role-Based Civic Water Issue & Escalation Platform',
+        ringIndex: 1,
+        colorNum: 0x3b82f6,
+        accentHex: '#60a5fa',
+        github: 'https://github.com/BhuvaneshP63/smart-water-complaint-system',
+        liveDemo: null,
+        stack: ['Spring Boot', 'Hibernate', 'MySQL', 'React.js', 'JWT', 'Maven'],
+        overview:
+          'Built a full-stack complaint management system with a Spring Boot REST API, Hibernate, MySQL, and a React (Vite) client for citizens, workers, and admins.',
+        problem:
+          'Municipal water supply complaints frequently lack transparent status visibility, verified field-resolution proof, and timely escalation when issues remain unresolved.',
+        solution:
+          'Developed a three-role web platform supporting complaint submission, status tracking, worker assignment with completion proof, citizen feedback, analytics, and overdue escalation.',
+        contributions:
+          'Built the Spring Boot REST API with Hibernate/MySQL persistence, configured JWT role-based security and validated image uploads, created the React (Vite) client, and wrote Maven backend tests.',
+        challengesAndSolutions:
+          'Enforcing strict JWT role boundaries across Citizen, Worker, and Admin actions while validating uploaded completion-proof images and tracking overdue escalation states.',
+        features: [
+          'Dedicated workflows for Citizens, Workers, and Admins secured with JWT',
+          'Worker assignment, validated completion-proof image uploads, feedback & overdue escalation',
+          'Operational analytics dashboard and automated backend tests via Maven'
+        ],
+        screenshots: [
+          {
+            file: 'smartwater-admin-dashboard.png',
+            alt: 'Smart Water Complaint Management System admin analytics and escalation dashboard',
+            caption: '01 // Admin Analytics & Overdue Escalation View'
+          },
+          {
+            file: 'smartwater-citizen-portal.png',
+            alt: 'Smart Water Complaint Management System citizen tracking and worker proof upload',
+            caption: '02 // Citizen Tracking & Worker Completion Proof'
+          }
+        ],
+        architectureSummary:
+          'React (Vite) SPA authenticates via stateless JWT tokens against a Spring Boot REST API using Spring Security, Hibernate ORM, MySQL relational tables, and validated multipart file storage.',
+        sandboxHtml: `
+          <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4 font-mono text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-cyan-300 font-semibold">3-ROLE JWT WORKFLOW PREVIEW</span>
+              <div class="flex gap-1.5">
+                <button type="button" data-sw-role="CITIZEN" class="sw-role-btn px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 font-semibold">Citizen</button>
+                <button type="button" data-sw-role="WORKER" class="sw-role-btn px-2.5 py-1 rounded-lg bg-white/10 text-slate-200">Worker</button>
+                <button type="button" data-sw-role="ADMIN" class="sw-role-btn px-2.5 py-1 rounded-lg bg-white/10 text-slate-200">Admin</button>
+              </div>
+            </div>
+            <div id="sw-role-panel" class="p-3.5 rounded-xl bg-slate-900/90 border border-white/10 text-slate-200 space-y-2"></div>
+          </div>
+        `
+      },
+      {
+        id: 'vehiclefailure',
+        featuredTier: 'secondary',
+        code: 'PYTHON & MACHINE LEARNING',
+        title: 'Vehicle Failure Prediction',
+        tagline: 'FleetScope Predictive Maintenance Dashboard',
+        ringIndex: 2,
+        colorNum: 0x38bdf8,
+        accentHex: '#38bdf8',
+        github: 'https://github.com/BhuvaneshP63/Vehicle-Failure-Prediction',
+        liveDemo: null,
+        stack: ['Python', 'Streamlit', 'Machine Learning'],
+        overview:
+          'Created FleetScope, a Streamlit maintenance dashboard paired with a telemetry ingestion API and an ML failure prediction model trained on the AI4I dataset, complete with model evaluation and workflow tests.',
+        problem:
+          'Reactive vehicle and equipment maintenance leads to unexpected operational downtime when early mechanical stress indicators go unmonitored.',
+        solution:
+          'Built FleetScope to ingest operating telemetry, classify failure risk using a model trained on the AI4I dataset, and display maintenance alerts in a Streamlit dashboard.',
+        contributions:
+          'Trained and evaluated the failure classification model on the AI4I dataset, built the telemetry ingestion API and Streamlit dashboard, and added model evaluation and workflow tests.',
+        challengesAndSolutions:
+          'Validating incoming telemetry payloads consistently across the ingestion API and Streamlit interface while verifying end-to-end prediction behavior through automated workflow tests.',
+        features: [
+          'Telemetry ingestion API connected to an AI4I-trained failure prediction model',
+          'Interactive FleetScope Streamlit dashboard for maintenance monitoring',
+          'Model evaluation metrics and automated end-to-end workflow tests'
+        ],
+        screenshots: [
+          {
+            file: 'fleetscope-dashboard.png',
+            alt: 'FleetScope Streamlit predictive maintenance dashboard',
+            caption: '01 // FleetScope Maintenance Dashboard'
+          },
+          {
+            file: 'fleetscope-evaluation.png',
+            alt: 'FleetScope AI4I model evaluation and telemetry ingestion output',
+            caption: '02 // AI4I Model Evaluation & Telemetry Workflow'
+          }
+        ],
+        architectureSummary:
+          'Sensor telemetry enters through the Python ingestion API, passes through feature preprocessing and the AI4I-trained classifier, and surfaces risk status inside the Streamlit dashboard.',
+        sandboxHtml: `
+          <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4 font-mono text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-blue-300 font-semibold">AI4I TELEMETRY INPUT SIMULATOR</span>
+              <span id="ai4i-status-badge" class="px-2.5 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300">NOMINAL</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="sl-torque" class="text-[11px] text-slate-300 flex justify-between"><span>Torque (Nm)</span><span id="val-torque">40</span></label>
+                <input id="sl-torque" type="range" min="15" max="75" value="40" class="w-full accent-cyan-400 mt-1" />
+              </div>
+              <div>
+                <label for="sl-rpm" class="text-[11px] text-slate-300 flex justify-between"><span>Rotational Speed</span><span id="val-rpm">1550</span></label>
+                <input id="sl-rpm" type="range" min="1150" max="2800" value="1550" class="w-full accent-cyan-400 mt-1" />
+              </div>
+              <div>
+                <label for="sl-wear" class="text-[11px] text-slate-300 flex justify-between"><span>Tool Wear (min)</span><span id="val-wear">95</span></label>
+                <input id="sl-wear" type="range" min="0" max="250" value="95" class="w-full accent-cyan-400 mt-1" />
+              </div>
+            </div>
+            <div id="ai4i-output" class="p-3 rounded-xl bg-slate-900/90 border border-white/10 text-slate-200"></div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    function buildScreenshotFrame(shot, projectTitle, compact = false) {
+      const heightClass = compact ? 'h-48 sm:h-52' : 'h-60 sm:h-80';
+      return `
+        <div class="relative w-full ${heightClass} rounded-2xl overflow-hidden bg-slate-950/90 border border-white/10 group/shot">
+          <img
+            src="./assets/screenshots/${shot.file}"
+            alt="${shot.alt}"
+            width="800"
+            height="450"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover object-top transition-transform duration-500 group-hover/shot:scale-[1.02]"
+            onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')"
+          />
+          <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-slate-900 via-navyCard to-slate-950">
+            <div class="w-10 h-10 rounded-xl bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300 mb-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                <circle cx="8.5" cy="9.5" r="1.5" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 16l-5-5-6 6-3-3-4 4" />
+              </svg>
+            </div>
+            <div class="font-mono text-[11px] font-semibold text-slate-200">${projectTitle} — Screenshot Slot</div>
+            <div class="font-mono text-[10px] text-slate-400 mt-1 max-w-xs break-all">
+              Expected file: <span class="text-cyan-300">assets/screenshots/${shot.file}</span>
+            </div>
+          </div>
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-white/10 font-mono text-[10px] text-slate-200 truncate" title="${shot.caption}">
+              ${shot.caption}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. UI RENDERERS: SKILLS, PRIMARY & SECONDARY PROJECTS, CASE STUDY MODAL
+    // =========================================================================
+    let toastTimer = null;
+    let hoveredRingIndex = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('translate-x-8', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-x-8', 'opacity-0');
+      }, 2400);
+    }
+
+    async function copyToClipboard(text, label) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (!copied) throw new Error("Copy unavailable");
+        }
+        showToast(label);
+      } catch {
+        showToast('Clipboard access unavailable');
+      }
+    }
+
+    function renderSkillsGrid() {
+      const grid = document.getElementById('skills-bento-grid');
+      grid.innerHTML = SKILL_CATEGORIES.map((cat) => `
+        <article
+          data-category="${cat.id}"
+          data-ring="${cat.ringIndex}"
+          class="skill-card glass-card tilt-card rounded-2xl p-5 sm:p-6 space-y-4"
+        >
+          <div class="flex items-center justify-between font-mono text-xs border-b border-white/10 pb-2.5">
+            <h3 class="${cat.accent} font-semibold text-sm">${cat.title}</h3>
+            <span class="text-[11px] text-slate-400">${cat.skills.length}</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${cat.skills.map((skill) => `
+              <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyan-400/35 transition-colors">
+                ${TECH_LOGOS[skill] || ''}
+                <span class="font-mono text-xs text-slate-100">${skill}</span>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderProjectCard(p, isPrimary) {
+      const borderAccent = isPrimary ? 'border-cyan-400/25' : '';
+      return `
+        <article
+          data-project-card="${p.id}"
+          data-ring="${p.ringIndex}"
+          class="glass-card tilt-card rounded-3xl p-6 sm:p-7 ${borderAccent} flex flex-col justify-between space-y-5 group cursor-pointer"
+        >
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10" style="color: ${p.accentHex}">
+                ${p.code}
+              </span>
+              <div class="flex items-center gap-2">
+                ${
+                  p.liveDemo
+                    ? `<a href="${p.liveDemo}" target="_blank" rel="noopener noreferrer" class="project-ext-link px-2.5 py-1 rounded-lg bg-cyan-400/15 text-cyan-300 hover:bg-cyan-400/25 transition-colors">Live Demo ↗</a>`
+                    : ''
+                }
+                <a
+                  href="${p.github}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-ext-link px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 text-slate-200 hover:text-cyan-300 transition-colors inline-flex items-center gap-1"
+                >
+                  <span>GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            ${buildScreenshotFrame(p.screenshots[0], p.title, true)}
+
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+                ${p.title}
+              </h3>
+              <p class="font-mono text-xs text-violet-300 mt-0.5">${p.tagline}</p>
+            </div>
+
+            <p class="text-sm text-slate-200 leading-relaxed">
+              ${p.overview}
+            </p>
+
+            <!-- Structured Problem -> Solution Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <div class="font-mono text-[10px] text-cyan-300 uppercase mb-1">Problem Addressed</div>
+                <p class="text-slate-300 leading-relaxed">${p.problem}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <div class="font-mono text-[10px] text-violet-300 uppercase mb-1">Solution &amp; Role</div>
+                <p class="text-slate-300 leading-relaxed">${p.contributions}</p>
+              </div>
+            </div>
+
+            <!-- Key Features -->
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              ${p.features.map((feat) => `
+                <li class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-0.5">▹</span>
+                  <span>${feat}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="space-y-4 pt-1">
+            <!-- Technology Badges with Authentic Logos -->
+            <div class="flex flex-wrap gap-1.5">
+              ${p.stack.map((s) => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 font-mono text-[11px] text-slate-200">
+                  ${TECH_LOGOS[s] || ''}
+                  <span>${s}</span>
+                </span>
+              `).join('')}
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <button
+                type="button"
+                data-open-project="${p.id}"
+                class="text-cyan-300 hover:text-cyan-200 font-semibold transition-colors min-h-[36px]"
+              >
+                Screenshots, Architecture &amp; Demo →
+              </button>
+              <button
+                type="button"
+                data-focus-node="${p.id}"
+                class="px-3 py-1.5 min-h-[36px] rounded-lg bg-white/[0.06] hover:bg-violet-500/20 border border-white/10 hover:border-violet-400/40 text-slate-200 hover:text-violet-200 transition-all"
+              >
+                Focus 3D Node
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAllProjects() {
+      const primaryGrid = document.getElementById('primary-projects-grid');
+      const secondaryGrid = document.getElementById('secondary-projects-grid');
+
+      primaryGrid.innerHTML = PROJECTS.filter((p) => p.featuredTier === 'primary')
+        .map((p) => renderProjectCard(p, true))
+        .join('');
+      secondaryGrid.innerHTML = PROJECTS.filter((p) => p.featuredTier !== 'primary')
+        .map((p) => renderProjectCard(p, false))
+        .join('');
+
+      document.querySelectorAll('[data-project-card]').forEach((card) => {
+        card.addEventListener('mouseenter', () => {
+          hoveredRingIndex = Number(card.dataset.ring);
+        });
+        card.addEventListener('mouseleave', () => {
+          hoveredRingIndex = null;
+        });
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.project-ext-link') || e.target.closest('[data-focus-node]')) return;
+          openProjectModal(card.dataset.projectCard, 'gallery');
+        });
+      });
+
+      document.querySelectorAll('[data-focus-node]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          focusProjectCrystal(btn.dataset.focusNode);
+        });
+      });
+    }
+
+    // Project Details Modal
+    const projectModal = document.getElementById('project-modal');
+    const modalGalleryPane = document.getElementById('modal-tab-gallery');
+    const modalArchPane = document.getElementById('modal-tab-arch');
+    const modalSandboxPane = document.getElementById('modal-tab-sandbox');
+    const tabGalleryBtn = document.getElementById('tab-gallery-btn');
+    const tabArchBtn = document.getElementById('tab-arch-btn');
+    const tabSandboxBtn = document.getElementById('tab-sandbox-btn');
+    let activeModalProjectId = null;
+    let activeGalleryIndex = 0;
+    let lastFocusedElement = null;
+
+    function switchModalTab(tab) {
+      const tabs = [
+        { key: 'gallery', btn: tabGalleryBtn, pane: modalGalleryPane },
+        { key: 'arch', btn: tabArchBtn, pane: modalArchPane },
+        { key: 'sandbox', btn: tabSandboxBtn, pane: modalSandboxPane }
+      ];
+      tabs.forEach(({ key, btn, pane }) => {
+        const active = key === tab;
+        btn.tabIndex = active ? 0 : -1;
+        pane.classList.toggle('hidden', !active);
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'px-3.5 py-2 min-h-[38px] rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-semibold transition-all'
+          : 'px-3.5 py-2 min-h-[38px] rounded-xl bg-white/[0.05] text-slate-300 hover:text-white transition-all';
+      });
+    }
+
+    tabGalleryBtn.addEventListener('click', () => switchModalTab('gallery'));
+    tabArchBtn.addEventListener('click', () => switchModalTab('arch'));
+    tabSandboxBtn.addEventListener('click', () => switchModalTab('sandbox'));
+
+    function renderModalGallery(proj) {
+      const currentShot = proj.screenshots[activeGalleryIndex] || proj.screenshots[0];
+      modalGalleryPane.innerHTML = `
+        <div class="space-y-3">
+          ${buildScreenshotFrame(currentShot, proj.title, false)}
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+            <div class="flex items-center gap-2">
+              <button id="gallery-prev-btn" type="button" class="px-3 py-1.5 min-h-[36px] rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-slate-200">
+                ← Prev
+              </button>
+              <button id="gallery-next-btn" type="button" class="px-3 py-1.5 min-h-[36px] rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/10 text-slate-200">
+                Next →
+              </button>
+            </div>
+            <span class="text-slate-400">Screenshot ${activeGalleryIndex + 1} of ${proj.screenshots.length}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${proj.screenshots.map((s, idx) => `
+              <button
+                type="button"
+                data-gallery-idx="${idx}"
+                class="p-2.5 rounded-xl text-left font-mono text-[11px] border transition-all ${
+                  idx === activeGalleryIndex
+                    ? 'bg-cyan-400/15 border-cyan-400/50 text-cyan-200'
+                    : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-slate-200'
+                }"
+              >
+                ${s.caption}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('gallery-prev-btn').addEventListener('click', () => {
+        activeGalleryIndex = (activeGalleryIndex - 1 + proj.screenshots.length) % proj.screenshots.length;
+        renderModalGallery(proj);
+        document.getElementById('gallery-prev-btn').focus({preventScroll:true});
+      });
+      document.getElementById('gallery-next-btn').addEventListener('click', () => {
+        activeGalleryIndex = (activeGalleryIndex + 1) % proj.screenshots.length;
+        renderModalGallery(proj);
+        document.getElementById('gallery-next-btn').focus({preventScroll:true});
+      });
+      modalGalleryPane.querySelectorAll('[data-gallery-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGalleryIndex = Number(btn.dataset.galleryIdx);
+          renderModalGallery(proj);
+          modalGalleryPane.querySelectorAll('[data-gallery-idx]')[activeGalleryIndex].focus({preventScroll:true});
+        });
+      });
+    }
+
+    function bindSandboxInteractions(projectId) {
+      if (projectId === 'climateguard') {
+        const corridorEl = document.getElementById('cg-corridor');
+        const hazardEl = document.getElementById('cg-hazard');
+        const outEl = document.getElementById('cg-output');
+
+        const updateCg = () => {
+          const hazardPenalty = hazardEl.value === 'flood' ? 38 : hazardEl.value === 'heatwave' ? 24 : 6;
+          const primaryScore = Math.max(42, Math.round(100 - hazardPenalty * 0.7));
+          const safeAltScore = Math.min(96, Math.round(100 - hazardPenalty * 0.25 - 5));
+          outEl.innerHTML = `
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-white/10">
+              <div class="text-[10px] text-slate-400">DIRECT ROUTE (${corridorEl.value.toUpperCase()})</div>
+              <div class="text-sm font-semibold text-violet-300 mt-1">Weighted Route Score: ${primaryScore}/100</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Climate Impact Weight (70%): -${Math.round(hazardPenalty * 0.7)} pts</div>
+            </div>
+            <div class="p-3 rounded-xl bg-cyan-400/10 border border-cyan-400/30">
+              <div class="text-[10px] text-cyan-300">ALTERNATIVE CORRIDOR</div>
+              <div class="text-sm font-semibold text-white mt-1">Weighted Route Score: ${safeAltScore}/100</div>
+              <div class="text-[11px] text-cyan-200 mt-0.5">Lower climate exposure with balanced distance/duration</div>
+            </div>
+          `;
+        };
+        corridorEl.addEventListener('change', updateCg);
+        hazardEl.addEventListener('change', updateCg);
+        updateCg();
+      } else if (projectId === 'theonerail') {
+        const priorityEl = document.getElementById('rail-priority');
+        const bookBtn = document.getElementById('rail-book-btn');
+        const outEl = document.getElementById('rail-output');
+
+        const bookBerth = () => {
+          const pnr = Math.floor(4100000000 + Math.random() * 4899999999);
+          const berthMap = {
+            senior: 'Coach B2 • Berth 1 (Lower Berth — Priority Category 1)',
+            family: 'Coach B2 • Berths 4 & 5 (Adjacent Bay — Priority Category 2)',
+            general: 'Coach B2 • Berth 22 (Standard Allocation — Priority Category 3)'
+          };
+          outEl.innerHTML = `
+            <div class="flex flex-wrap justify-between gap-2 text-cyan-300 font-semibold">
+              <span>SIMULATED PNR: ${pnr}</span>
+              <span>PDF TICKET READY</span>
+            </div>
+            <div class="mt-1 text-slate-200">${berthMap[priorityEl.value]}</div>
+          `;
+        };
+        bookBtn.addEventListener('click', bookBerth);
+        bookBerth();
+      } else if (projectId === 'vehiclefailure') {
+        const tEl = document.getElementById('sl-torque');
+        const rEl = document.getElementById('sl-rpm');
+        const wEl = document.getElementById('sl-wear');
+        const outEl = document.getElementById('ai4i-output');
+        const badgeEl = document.getElementById('ai4i-status-badge');
+
+        const evalAi4i = () => {
+          const t = Number(tEl.value);
+          const r = Number(rEl.value);
+          const w = Number(wEl.value);
+          document.getElementById('val-torque').textContent = t;
+          document.getElementById('val-rpm').textContent = r;
+          document.getElementById('val-wear').textContent = w;
+
+          const risk = Math.min(99, Math.max(4, Math.round((t - 25) * 0.9 + (w / 250) * 35 + Math.abs(r - 1500) * 0.015)));
+          const highRisk = risk >= 65;
+          badgeEl.textContent = highRisk ? `ELEVATED RISK (${risk}%)` : `NOMINAL (${risk}%)`;
+          badgeEl.className = highRisk
+            ? 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300'
+            : 'px-2.5 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300';
+          outEl.textContent = highRisk
+            ? `Simulated AI4I Threshold Alert: Torque/wear combination indicates elevated maintenance risk (${risk}%).`
+            : `Simulated AI4I Telemetry Output: Operating parameters within normal maintenance threshold (${risk}%).`;
+        };
+        [tEl, rEl, wEl].forEach((el) => el.addEventListener('input', evalAi4i));
+        evalAi4i();
+      } else if (projectId === 'smartwater') {
+        const panelEl = document.getElementById('sw-role-panel');
+        const roleCopy = {
+          CITIZEN: 'CITIZEN ROLE: Submit water supply complaint, track live resolution status, and provide post-resolution feedback.',
+          WORKER: 'WORKER ROLE: Inspect assigned complaint ticket, upload validated completion proof image, and update ticket status.',
+          ADMIN: 'ADMIN ROLE: Assign field workers, review completion proof, inspect analytics, and monitor overdue escalations.'
+        };
+        const setRole = (role) => {
+          panelEl.textContent = roleCopy[role];
+          document.querySelectorAll('.sw-role-btn').forEach((b) => {
+            const active = b.dataset.swRole === role;
+            b.className = active
+              ? 'sw-role-btn px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 font-semibold'
+              : 'sw-role-btn px-2.5 py-1 rounded-lg bg-white/10 text-slate-200';
+          });
+        };
+        document.querySelectorAll('.sw-role-btn').forEach((b) => {
+          b.addEventListener('click', () => setRole(b.dataset.swRole));
+        });
+        setRole('CITIZEN');
+      }
+    }
+
+    function openProjectModal(projectId, initialTab = 'gallery') {
+      const proj = PROJECTS.find((p) => p.id === projectId);
+      if (!proj) return;
+      lastFocusedElement = document.activeElement.id === 'mobile-resume-btn'
+        ? document.getElementById('mobile-menu-btn') : document.activeElement;
+      activeModalProjectId = projectId;
+      activeGalleryIndex = 0;
+
+      document.getElementById('modal-subtitle').textContent = `${proj.code} • ${proj.tagline}`;
+      document.getElementById('modal-title').textContent = proj.title;
+      document.getElementById('modal-desc').textContent = proj.overview;
+      document.getElementById('modal-github').href = proj.github;
+      const demo = document.getElementById('modal-demo');
+      demo.classList.toggle('hidden', !proj.liveDemo);
+      if (proj.liveDemo) demo.href = proj.liveDemo;
+      else demo.removeAttribute('href');
+      document.getElementById('modal-tech').innerHTML = proj.stack.map((s) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-[11px] text-slate-200">
+          ${TECH_LOGOS[s] || ''}
+          <span>${s}</span>
+        </span>
+      `).join('');
+
+      renderModalGallery(proj);
+      modalArchPane.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div class="font-mono text-[11px] text-cyan-300 font-semibold uppercase mb-1.5">Problem Addressed</div>
+            <p class="text-slate-200 leading-relaxed">${proj.problem}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div class="font-mono text-[11px] text-violet-300 font-semibold uppercase mb-1.5">Solution Implemented</div>
+            <p class="text-slate-200 leading-relaxed">${proj.solution}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div class="font-mono text-[11px] text-blue-300 font-semibold uppercase mb-1.5">My Contributions</div>
+            <p class="text-slate-200 leading-relaxed">${proj.contributions}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div class="font-mono text-[11px] text-cyan-300 font-semibold uppercase mb-1.5">Technical Challenge &amp; Solution</div>
+            <p class="text-slate-200 leading-relaxed">${proj.challengesAndSolutions}</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+          <div class="font-mono text-xs text-violet-300 font-semibold uppercase">System Architecture Overview</div>
+          <p class="text-xs text-slate-200 leading-relaxed">${proj.architectureSummary}</p>
+        </div>
+      `;
+      modalSandboxPane.innerHTML = proj.sandboxHtml;
+      switchModalTab(initialTab);
+      bindSandboxInteractions(projectId);
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+      projectModal.firstElementChild.scrollTop = 0;
+      document.getElementById('close-modal-btn').focus();
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+      if (lastFocusedElement) lastFocusedElement.focus({preventScroll:true});
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+    document.getElementById('modal-focus-3d').addEventListener('click', () => {
+      if (activeModalProjectId) {
+        const id = activeModalProjectId;
+        closeProjectModal();
+        focusProjectCrystal(id);
+      }
+    });
+
+    // Resume Modal
+    const resumeModal = document.getElementById('ats-resume-modal');
+    function openResumeModal() {
+      lastFocusedElement = document.activeElement.id === 'mobile-resume-btn'
+        ? document.getElementById('mobile-menu-btn') : document.activeElement;
+      resumeModal.classList.remove('hidden');
+      resumeModal.classList.add('flex');
+      document.getElementById('close-resume-btn').focus();
+    }
+    function closeResumeModal() {
+      resumeModal.classList.add('hidden');
+      resumeModal.classList.remove('flex');
+      if (lastFocusedElement) lastFocusedElement.focus({preventScroll:true});
+    }
+
+    ['open-resume-nav-btn', 'hero-resume-btn', 'mobile-resume-btn', 'footer-resume-btn'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', openResumeModal);
+    });
+    document.getElementById('close-resume-btn').addEventListener('click', closeResumeModal);
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) closeResumeModal();
+    });
+
+    // =========================================================================
+    // 5. THREE.JS r160 3D ORBITAL ARCHITECTURE STAGE (OPTIMIZED & RESPONSIVE)
+    // =========================================================================
+    let scene, camera, renderer, controls, raycaster, pointer;
+    let coreGroup, innerIcosahedron, outerGeodesic;
+    let animFrameId = null;
+    const orbitalRings = [];
+    const dataPackets = [];
+    const projectCrystals = [];
+    const projectedLabelEls = {};
+
+    let isFreeOrbit = false;
+    let isStageView = false;
+    let isLowPower = false;
+    let focusedCrystalId = null;
+    let scrollProgress = 0;
+    const mouseParallax = { x: 0, y: 0 };
+
+    function initThreeScene() {
+      const canvas = document.getElementById('webgl-stage');
+      const isMobile = window.innerWidth < 768;
+
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x050816, 0.032);
+
+      camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 2.0, 13.4);
+
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: !isMobile,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 1.75));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.2;
+
+      controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.minDistance = 5.5;
+      controls.maxDistance = 22;
+      controls.enabled = false;
+
+      scene.add(new THREE.AmbientLight(0x94a3b8, 0.72));
+      const cyanRim = new THREE.PointLight(0x22d3ee, 42, 30);
+      cyanRim.position.set(6, 5, 7);
+      scene.add(cyanRim);
+
+      const violetRim = new THREE.PointLight(0x8b5cf6, 40, 30);
+      violetRim.position.set(-7, -4, 6);
+      scene.add(violetRim);
+
+      const blueFill = new THREE.PointLight(0x3b82f6, 22, 26);
+      blueFill.position.set(0, -6, -6);
+      scene.add(blueFill);
+
+      coreGroup = new THREE.Group();
+      scene.add(coreGroup);
+
+      const detailLevel = isMobile ? 0 : 1;
+
+      innerIcosahedron = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.5, detailLevel),
+        new THREE.MeshPhysicalMaterial({
+          color: 0x0b1126,
+          emissive: 0x3b0764,
+          emissiveIntensity: 0.35,
+          metalness: 0.85,
+          roughness: 0.16,
+          clearcoat: 0.85,
+          flatShading: true
+        })
+      );
+      coreGroup.add(innerIcosahedron);
+
+      outerGeodesic = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(2.1, detailLevel),
+        new THREE.MeshBasicMaterial({
+          color: 0x22d3ee,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.22
+        })
+      );
+      coreGroup.add(outerGeodesic);
+
+      const ringSpecs = [
+        { radius: 2.85, tiltX: 1.15, tiltY: 0.32, color: 0x22d3ee, speed: 0.82 },
+        { radius: 3.35, tiltX: 1.38, tiltY: -0.45, color: 0x8b5cf6, speed: -0.65 },
+        { radius: 3.85, tiltX: 0.92, tiltY: 0.55, color: 0x3b82f6, speed: 0.52 }
+      ];
+
+      const tubularSegments = isMobile ? 56 : 108;
+      const packetsPerRing = isMobile ? 2 : 3;
+
+      ringSpecs.forEach((spec, idx) => {
+        const ringHolder = new THREE.Group();
+        ringHolder.rotation.set(spec.tiltX, spec.tiltY, 0);
+
+        const torusGeo = new THREE.TorusGeometry(spec.radius, 0.02, 12, tubularSegments);
+        const torusMat = new THREE.MeshBasicMaterial({
+          color: spec.color,
+          transparent: true,
+          opacity: 0.4
+        });
+        ringHolder.add(new THREE.Mesh(torusGeo, torusMat));
+
+        for (let p = 0; p < packetsPerRing; p++) {
+          const packetMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.075, 10, 10),
+            new THREE.MeshBasicMaterial({ color: spec.color })
+          );
+          ringHolder.add(packetMesh);
+          dataPackets.push({
+            mesh: packetMesh,
+            radius: spec.radius,
+            angle: (p * Math.PI * 2) / packetsPerRing,
+            speed: spec.speed
+          });
+        }
+
+        coreGroup.add(ringHolder);
+        orbitalRings.push({ mat: torusMat, baseOpacity: 0.4, idx });
+      });
+
+      const labelsContainer = document.getElementById('projected-labels-layer');
+      const crystalConfigs = [
+        { orbitRadius: 4.35, yOffset: 1.35, phase: 0.3, speed: 0.18 },
+        { orbitRadius: 4.75, yOffset: -1.1, phase: 1.9, speed: 0.18 },
+        { orbitRadius: 4.45, yOffset: 1.15, phase: 3.5, speed: 0.18 },
+        { orbitRadius: 4.85, yOffset: -1.25, phase: 5.1, speed: 0.18 }
+      ];
+
+      PROJECTS.forEach((proj, idx) => {
+        const cfg = crystalConfigs[idx];
+        const crystalGroup = new THREE.Group();
+
+        const octMesh = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.48, 0),
+          new THREE.MeshPhysicalMaterial({
+            color: proj.colorNum,
+            emissive: proj.colorNum,
+            emissiveIntensity: 0.38,
+            metalness: 0.65,
+            roughness: 0.18,
+            clearcoat: 0.7,
+            flatShading: true
+          })
+        );
+        octMesh.userData = { projectId: proj.id };
+
+        const haloMesh = new THREE.Mesh(
+          new THREE.RingGeometry(0.64, 0.7, 28),
+          new THREE.MeshBasicMaterial({
+            color: proj.colorNum,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.5
+          })
+        );
+
+        crystalGroup.add(octMesh);
+        crystalGroup.add(haloMesh);
+        coreGroup.add(crystalGroup);
+
+        const tagBtn = document.createElement('button');
+        tagBtn.type = 'button';
+        tagBtn.disabled = true;
+        tagBtn.className = 'callout-pill glass-card rounded-xl px-3 py-1.5 text-left flex items-center gap-2 hover:border-cyan-400/60';
+        tagBtn.innerHTML = `
+          <span class="w-2 h-2 rounded-full shrink-0" style="background:${proj.accentHex}"></span>
+          <div>
+            <div class="font-display text-[11px] font-semibold text-white leading-tight">${proj.title}</div>
+            <div class="font-mono text-[9px] text-slate-300">${proj.stack.slice(0, 2).join(' • ')}</div>
+          </div>
+        `;
+        tagBtn.addEventListener('click', () => openProjectModal(proj.id, 'gallery'));
+        labelsContainer.appendChild(tagBtn);
+
+        projectedLabelEls[proj.id] = tagBtn;
+        const crystal = {labelWidth:tagBtn.offsetWidth, labelHeight:tagBtn.offsetHeight};
+        new ResizeObserver(() => {
+          crystal.labelWidth = tagBtn.offsetWidth;
+          crystal.labelHeight = tagBtn.offsetHeight;
+        }).observe(tagBtn);
+        projectCrystals.push(Object.assign(crystal, {
+          project: proj,
+          group: crystalGroup,
+          mesh: octMesh,
+          halo: haloMesh,
+          ...cfg
+        }));
+      });
+
+      raycaster = new THREE.Raycaster();
+      pointer = new THREE.Vector2(-99, -99);
+
+      bindStageInteraction(canvas);
+    }
+
+    function setFreeOrbitMode(enabled) {
+      if (!renderer) return showToast("3D is currently unavailable");
+      isFreeOrbit = enabled;
+      if (enabled && isStageView) setStageView(false);
+
+      document.getElementById('hud-scroll-content').inert = isFreeOrbit || isStageView;
+      const pill = document.getElementById('spatial-status-pill');
+      document.getElementById('spatial-status-text').textContent = '3D Free Orbit - Drag to rotate or scroll to zoom';
+      const dockLabel = document.getElementById('dock-orbit-label');
+      const dockDot = document.getElementById('dock-orbit-dot');
+
+      if (isFreeOrbit) {
+        document.body.classList.add('free-orbit');
+        controls.enabled = true;
+        dockLabel.textContent = 'Free Orbit';
+        dockDot.classList.remove('bg-cyan-400');
+        dockDot.classList.add('bg-violet-400');
+        pill.classList.remove('hidden');
+      } else {
+        document.body.classList.remove('free-orbit');
+        focusedCrystalId = null;
+        controls.enabled = isStageView;
+        controls.target.set(0, 0, 0);
+        dockLabel.textContent = 'Scroll-Sync';
+        dockDot.classList.add('bg-cyan-400');
+        dockDot.classList.remove('bg-violet-400');
+        pill.classList.add('hidden');
+      }
+    }
+
+    function setStageView(enabled) {
+      if (!renderer) return showToast("3D is currently unavailable");
+      if (enabled && isFreeOrbit) setFreeOrbitMode(false);
+      isStageView = enabled;
+      document.getElementById('hud-scroll-content').inert = isFreeOrbit || isStageView;
+      const label = document.getElementById('dock-stage-label');
+      const heroBtn = document.getElementById('hero-stage-btn');
+      if (isStageView) {
+        document.body.classList.add('stage-view');
+        controls.enabled = true;
+        label.textContent = 'Show Content';
+        if (heroBtn) heroBtn.textContent = 'Exit 3D View';
+      } else {
+        document.body.classList.remove('stage-view');
+        controls.enabled = isFreeOrbit;
+        label.textContent = '3D View';
+        if (heroBtn) heroBtn.textContent = 'Inspect 3D View';
+      }
+    }
+
+    function focusProjectCrystal(projectId) {
+      if (!renderer) return showToast("3D is currently unavailable");
+      if (isStageView) setStageView(false);
+      focusedCrystalId = projectId;
+      isFreeOrbit = true;
+      document.body.classList.add('free-orbit');
+      controls.enabled = true;
+      const dockLabel = document.getElementById('dock-orbit-label');
+      const dockDot = document.getElementById('dock-orbit-dot');
+      if (dockLabel) dockLabel.textContent = 'Locked Node';
+      if (dockDot) {
+        dockDot.classList.remove('bg-cyan-400');
+        dockDot.classList.add('bg-violet-400');
+      }
+      const proj = PROJECTS.find((p) => p.id === projectId);
+      document.getElementById('hud-scroll-content').inert = isFreeOrbit || isStageView;
+      const pill = document.getElementById('spatial-status-pill');
+      document.getElementById('spatial-status-text').textContent = `Camera Locked: ${proj ? proj.title : projectId} — Click crystal for case study`;
+      pill.classList.remove('hidden');
+    }
+
+    function toggleLowPower() {
+      if (!renderer) return showToast("3D is currently unavailable");
+      isLowPower = !isLowPower;
+      document.body.classList.toggle('low-power', isLowPower);
+      document.getElementById('dock-power-label').textContent = isLowPower ? '3D: Eco' : '3D: High';
+      renderer.setPixelRatio(isLowPower ? 1 : Math.min(window.devicePixelRatio, 1.75));
+    }
+
+    function bindStageInteraction(canvas) {
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }, { passive: true });
+
+      if (!isTouchDevice) {
+        window.addEventListener('pointermove', (e) => {
+          mouseParallax.x = (e.clientX / window.innerWidth) * 2 - 1;
+          mouseParallax.y = -(e.clientY / window.innerHeight) * 2 + 1;
+          pointer.x = mouseParallax.x;
+          pointer.y = mouseParallax.y;
+
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(projectCrystals.map((c) => c.mesh), false);
+          document.body.style.cursor = hits.length > 0 ? 'pointer' : ((isFreeOrbit || isStageView) ? 'grab' : 'default');
+        }, { passive: true });
+      }
+
+      canvas.addEventListener('click', (e) => {
+        pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+        pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(projectCrystals.map((c) => c.mesh), false);
+        if (hits.length > 0) {
+          openProjectModal(hits[0].object.userData.projectId, 'gallery');
+        }
+      });
+
+    }
+
+    function bindScroll() {
+      const canvas = document.getElementById('webgl-stage');
+      const progressBar = document.getElementById('scroll-progress');
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+
+      window.addEventListener('scroll', () => {
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollProgress = Math.min(1, Math.max(0, window.scrollY / docHeight));
+        progressBar.style.width = `${scrollProgress * 100}%`;
+
+        // Toggle Back-to-Top button visibility
+        backToTopBtn.classList.toggle('hidden', window.scrollY < 450);
+
+        // Attenuate 3D canvas below Hero so background graphics never distract from text
+        if (!isFreeOrbit && !isStageView && !isLowPower) {
+          const heroFade = Math.max(0.14, 1 - scrollProgress * 2.8);
+          canvas.style.opacity = String(heroFade);
+        } else if (!isLowPower) {
+          canvas.style.opacity = '1';
+        }
+      }, { passive: true });
+    }
+
+    // =========================================================================
+    // 6. ACTIVE SECTION SPY, COMMAND PALETTE & SCROLL REVEALS
+    // =========================================================================
+    const COMMANDS = [
+      { label: 'Home — Profile Overview', tag: 'SECTION', action: () => navigateTo('#home') },
+      { label: 'About — Background & Interests', tag: 'SECTION', action: () => navigateTo('#about') },
+      { label: 'Skills — Technical Stack', tag: 'SECTION', action: () => navigateTo('#skills') },
+      { label: 'Projects — Featured Case Studies', tag: 'SECTION', action: () => navigateTo('#projects') },
+      { label: 'Experience — Social Internship', tag: 'SECTION', action: () => navigateTo('#experience') },
+      { label: 'Education — Academic Timeline', tag: 'SECTION', action: () => navigateTo('#education') },
+      { label: 'Certifications — HackerRank & Deloitte', tag: 'SECTION', action: () => navigateTo('#certifications') },
+      { label: 'Contact — Email, GitHub & LinkedIn', tag: 'SECTION', action: () => navigateTo('#contact') },
+      { label: 'Project: ClimateGuard AI (Primary Featured)', tag: 'PROJECT', action: () => openProjectModal('climateguard', 'gallery') },
+      { label: 'Project: The One Rail (Primary Featured)', tag: 'PROJECT', action: () => openProjectModal('theonerail', 'gallery') },
+      { label: 'Project: Smart Water Complaint Management System', tag: 'PROJECT', action: () => openProjectModal('smartwater', 'gallery') },
+      { label: 'Project: Vehicle Failure Prediction', tag: 'PROJECT', action: () => openProjectModal('vehiclefailure', 'gallery') },
+      { label: 'Preview Privacy-Safe ATS Resume', tag: 'RESUME', action: () => openResumeModal() },
+      { label: 'Copy Email: bhuvaneshp0609@gmail.com', tag: 'CONTACT', action: () => copyToClipboard('bhuvaneshp0609@gmail.com', 'Copied email: bhuvaneshp0609@gmail.com') }
+    ];
+
+    const cmdPalette = document.getElementById('command-palette');
+    const cmdInput = document.getElementById('cmd-input');
+    const cmdResults = document.getElementById('cmd-results');
+    let filteredCommands = [...COMMANDS];
+    let selectedCmdIndex = 0;
+
+    function navigateTo(hash) {
+      if (isFreeOrbit) setFreeOrbitMode(false);
+      if (isStageView) setStageView(false);
+      const target = document.querySelector(hash);
+      if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+
+    function renderCommandPaletteList() {
+      cmdResults.innerHTML = filteredCommands.map((c, idx) => `
+        <button
+          type="button"
+          data-cmd-index="${idx}"
+          class="w-full px-3.5 py-2.5 rounded-xl text-left flex items-center justify-between gap-2 transition-colors ${
+            idx === selectedCmdIndex ? 'bg-cyan-400/20 text-white border border-cyan-400/40' : 'text-slate-300 hover:bg-white/5'
+          }"
+        >
+          <span>${c.label}</span>
+          <span class="px-2 py-0.5 rounded bg-white/[0.06] text-[10px] text-cyan-300 shrink-0">${c.tag}</span>
+        </button>
+      `).join('');
+
+      cmdResults.children[selectedCmdIndex]?.scrollIntoView({block:'nearest'});
+      cmdResults.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.cmdIndex);
+          closeCommandPalette();
+          filteredCommands[i].action();
+        });
+      });
+    }
+
+    function openCommandPalette() {
+      lastFocusedElement = document.activeElement.id === 'mobile-resume-btn'
+        ? document.getElementById('mobile-menu-btn') : document.activeElement;
+      cmdPalette.classList.remove('hidden');
+      cmdPalette.classList.add('flex');
+      cmdInput.value = '';
+      filteredCommands = [...COMMANDS];
+      selectedCmdIndex = 0;
+      renderCommandPaletteList();
+      cmdInput.focus();
+    }
+
+    function closeCommandPalette() {
+      cmdPalette.classList.add('hidden');
+      cmdPalette.classList.remove('flex');
+      if (lastFocusedElement) lastFocusedElement.focus({preventScroll:true});
+    }
+
+    cmdInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      filteredCommands = COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
+      selectedCmdIndex = 0;
+      renderCommandPaletteList();
+    });
+
+    cmdInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedCmdIndex = (selectedCmdIndex + 1) % Math.max(1, filteredCommands.length);
+        renderCommandPaletteList();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedCmdIndex = (selectedCmdIndex - 1 + Math.max(1, filteredCommands.length)) % Math.max(1, filteredCommands.length);
+        renderCommandPaletteList();
+      } else if (e.key === 'Enter' && filteredCommands[selectedCmdIndex]) {
+        e.preventDefault();
+        const chosen = filteredCommands[selectedCmdIndex];
+        closeCommandPalette();
+        chosen.action();
+      }
+    });
+
+    function initActiveSectionHighlight() {
+      const sectionIds = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'certifications', 'contact'];
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function setActiveSection(id) {
+        navLinks.forEach((link) => {
+          const active = link.dataset.navTarget === id;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActiveSection(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: '-25% 0px -55% 0px', threshold: 0.05 }
+        );
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
+    }
+
+    function initScrollReveals() {
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('js-reveal-ready');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll('.reveal-section').forEach((sec) => observer.observe(sec));
+    }
+
+    // =========================================================================
+    // 7. GLOBAL CONTROLS & OPTIMIZED ANIMATION LOOP
+    // =========================================================================
+    function bindGlobalControls() {
+      const dialogs = modalElements;
+      document.addEventListener('keydown', e => {
+        const dialog = dialogs.find(d => !d.classList.contains('hidden'));
+        if (!dialog || e.key !== 'Tab') return;
+        const items = [...dialog.querySelectorAll('a[href], button, input, select')].filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+        const first = items[0], last = items.at(-1);
+        if (!dialog.contains(document.activeElement) || document.activeElement === (e.shiftKey ? first : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+      });
+      const tabs = [tabGalleryBtn, tabArchBtn, tabSandboxBtn];
+      tabs.forEach((tab,i) => {
+        const pane = [modalGalleryPane, modalArchPane, modalSandboxPane][i];
+        tab.setAttribute('aria-controls',pane.id);
+        pane.setAttribute('role','tabpanel');
+        pane.setAttribute('aria-labelledby',tab.id);
+        tab.onkeydown = e => {
+          const next = {ArrowLeft:(i+2)%3, ArrowRight:(i+1)%3, Home:0, End:2}[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          tabs[next].focus();
+          tabs[next].click();
+        };
+      });
+      // Mobile Hamburger Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const iconOpen = document.getElementById('hamburger-icon-open');
+      const iconClose = document.getElementById('hamburger-icon-close');
+
+      function setMobileMenuOpen(open) {
+        mobileDrawer.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        setMobileMenuOpen(!isOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+
+      document.querySelectorAll('a[href^="#"], #back-to-top-btn').forEach(link => link.addEventListener('click', () => {
+        if (isFreeOrbit) setFreeOrbitMode(false);
+        if (isStageView) setStageView(false);
+      }));
+
+      // Back-to-top button
+      document.getElementById('back-to-top-btn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      });
+
+      // Hero 3D View toggle
+      document.getElementById('hero-stage-btn').addEventListener('click', () => setStageView(!isStageView));
+
+      // O(1) Delegated Hover Spotlight & Subtle 3D Card Tilt (Desktop Only)
+      if (!isTouchDevice && !prefersReducedMotion) {
+        document.addEventListener('pointermove', (e) => {
+          const card = e.target.closest('.glass-card');
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          const relX = e.clientX - rect.left;
+          const relY = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${relX}px`);
+          card.style.setProperty('--mouse-y', `${relY}px`);
+
+          if (card.classList.contains('tilt-card')) {
+            const normX = (relX / rect.width - 0.5) * 2;
+            const normY = (relY / rect.height - 0.5) * 2;
+            card.style.transform = `perspective(1000px) rotateX(${(-normY * 2.0).toFixed(2)}deg) rotateY(${(normX * 2.0).toFixed(2)}deg) translateY(-2px)`;
+          }
+        }, { passive: true });
+
+        document.addEventListener('pointerout', (e) => {
+          const card = e.target.closest('.tilt-card');
+          if (card && !card.contains(e.relatedTarget)) {
+            card.style.transform = '';
+          }
+        }, { passive: true });
+      }
+
+      document.querySelectorAll('.skill-filter-btn').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));
+      document.querySelectorAll('.skill-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.skill-filter-btn').forEach((b) => {
+            b.className = 'skill-filter-btn px-3 py-1.5 min-h-[36px] rounded-xl glass-card text-slate-300 hover:text-white transition-all';
+          });
+          btn.className = 'skill-filter-btn px-3 py-1.5 min-h-[36px] rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 font-semibold transition-all';
+
+          document.querySelectorAll('.skill-filter-btn').forEach(b => b.setAttribute('aria-pressed',String(b===btn)));
+          const filter = btn.dataset.filter;
+          document.querySelectorAll('.skill-card').forEach((card) => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.style.opacity = match ? '1' : '0.28';
+          });
+
+          if (filter === 'frontend') hoveredRingIndex = 0;
+          else if (filter === 'backend' || filter === 'languages') hoveredRingIndex = 1;
+          else if (filter === 'databases' || filter === 'technologies' || filter === 'tools') hoveredRingIndex = 2;
+          else hoveredRingIndex = null;
+        });
+      });
+
+      document.querySelectorAll('.skill-card').forEach((card) => {
+        card.addEventListener('mouseenter', () => {
+          hoveredRingIndex = Number(card.dataset.ring);
+        });
+        card.addEventListener('mouseleave', () => {
+          hoveredRingIndex = null;
+        });
+      });
+
+      // Dock & Command Palette Triggers
+      document.getElementById('cmd-palette-trigger').addEventListener('click', openCommandPalette);
+      document.getElementById('dock-cmd-btn').addEventListener('click', openCommandPalette);
+      document.getElementById('close-cmd-btn').addEventListener('click', closeCommandPalette);
+      cmdPalette.addEventListener('click', (e) => {
+        if (e.target === cmdPalette) closeCommandPalette();
+      });
+
+      document.getElementById('dock-orbit-btn').addEventListener('click', () => {
+        if (focusedCrystalId) {
+          focusedCrystalId = null;
+          setFreeOrbitMode(false);
+        } else {
+          setFreeOrbitMode(!isFreeOrbit);
+        }
+      });
+
+      document.getElementById('dock-stage-btn').addEventListener('click', () => setStageView(!isStageView));
+      document.getElementById('dock-power-btn').addEventListener('click', toggleLowPower);
+      document.getElementById('reset-camera-btn').addEventListener('click', () => {
+        focusedCrystalId = null;
+        setFreeOrbitMode(false);
+      });
+
+      // Clipboard Copy Controls
+      ['footer-copy-email', 'dock-email-btn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => {
+            copyToClipboard('bhuvaneshp0609@gmail.com', 'Copied email: bhuvaneshp0609@gmail.com');
+          });
+        }
+      });
+
+      document.querySelectorAll('.copy-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyToClipboard(btn.dataset.copyText, btn.dataset.copyLabel);
+        });
+      });
+
+      // Global Keyboard Shortcuts
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (dialogs.slice(0,2).some(d => !d.classList.contains('hidden'))) return;
+          if (cmdPalette.classList.contains('hidden')) openCommandPalette();
+          else closeCommandPalette();
+        } else if (e.key === 'Escape') {
+          if (!mobileDrawer.classList.contains('hidden')) {
+            setMobileMenuOpen(false);
+            mobileMenuBtn.focus();
+          }
+          if (!cmdPalette.classList.contains('hidden')) return closeCommandPalette();
+          if (!projectModal.classList.contains('hidden')) return closeProjectModal();
+          if (!resumeModal.classList.contains('hidden')) return closeResumeModal();
+          if (focusedCrystalId || isFreeOrbit) setFreeOrbitMode(false);
+          if (isStageView) setStageView(false);
+        }
+      });
+
+      // Pause WebGL render loop when browser tab is hidden to prevent wasted GPU/battery
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && animFrameId !== null) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        } else if (!document.hidden && animFrameId === null) {
+          animate();
+        }
+      });
+    }
+
+    const modalElements = [projectModal,resumeModal,cmdPalette];
+    let lastFrame = 0;
+    function animate(now = performance.now()) {
+      if (!renderer || document.hidden) return;
+      animFrameId = requestAnimationFrame(animate);
+      if (now - lastFrame < (isLowPower ? 32 : 15)) return;
+      if (modalElements.some(el => !el.classList.contains('hidden'))) return;
+      if (prefersReducedMotion && !isFreeOrbit && !isStageView && now-lastFrame < 100) return;
+      const delta = Math.min((now - lastFrame) / 1000, 0.05);
+      lastFrame = now;
+      const motionScale = prefersReducedMotion ? 0 : 1;
+      const elapsed = clock.getElapsedTime() * motionScale;
+
+      innerIcosahedron.rotation.y = elapsed * 0.25;
+      innerIcosahedron.rotation.x = Math.sin(elapsed * 0.32) * 0.2;
+      outerGeodesic.rotation.y = -elapsed * 0.15;
+      outerGeodesic.rotation.z = elapsed * 0.1;
+
+      orbitalRings.forEach((ring) => {
+        const targetOpacity = hoveredRingIndex === ring.idx ? 0.9 : ring.baseOpacity;
+        ring.mat.opacity += (targetOpacity - ring.mat.opacity) * 0.12;
+      });
+
+      dataPackets.forEach((pkt) => {
+        pkt.angle += pkt.speed * delta * motionScale;
+        pkt.mesh.position.set(
+          Math.cos(pkt.angle) * pkt.radius,
+          Math.sin(pkt.angle) * pkt.radius,
+          0
+        );
+      });
+
+      let lockedWorldPos = null;
+      const occupied = [];
+      const allowCallouts = isFreeOrbit || isStageView || (window.innerWidth >= 1024 && scrollProgress < 0.09);
+
+      projectCrystals.forEach((item) => {
+        const isLocked = focusedCrystalId === item.project.id;
+        const angle = item.phase + elapsed * (isLocked ? 0.05 : item.speed);
+        item.group.position.set(
+          Math.cos(angle) * item.orbitRadius,
+          item.yOffset + Math.sin(elapsed * 1.3 + item.phase) * 0.14,
+          Math.sin(angle) * item.orbitRadius
+        );
+
+        item.mesh.rotation.y = elapsed * 0.8;
+        item.mesh.rotation.x = elapsed * 0.4;
+        item.halo.lookAt(camera.position);
+
+        const targetScale = isLocked ? 1.35 : 1.0;
+        item.group.scale.lerp(tempVec.setScalar(targetScale), 0.1);
+
+        item.group.getWorldPosition(tempVec);
+        if (isLocked) lockedWorldPos = tempVec.clone();
+
+        const projected = tempVec.project(camera);
+        const labelEl = projectedLabelEls[item.project.id];
+        if (labelEl) {
+          const isBehind = projected.z > 1;
+          const x = (projected.x * 0.5 + 0.5) * window.innerWidth;
+          const y = (-projected.y * 0.5 + 0.5) * window.innerHeight;
+          // Keep 3D callout tags confined to the right orbital area in Hero view so text never overlaps
+          const minDesktopX = (!isFreeOrbit && !isStageView && window.innerWidth >= 1024) ? window.innerWidth * 0.55 : 65;
+          const inBounds = x > minDesktopX && x < window.innerWidth - 65 && y > 85 && y < window.innerHeight - 90;
+
+          const width = item.labelWidth || 210, height = item.labelHeight || 56;
+          const left = x - width / 2, top = y - height * 1.35;
+          const fits = (isFreeOrbit || isStageView || y < innerHeight * 0.58) && left > 8 && left + width < innerWidth - 8 && top > 80 &&
+            (isFreeOrbit || isStageView || left > innerWidth * 0.59) &&
+            !occupied.some(box => Math.abs(x-box.x) < (width+box.width)/2+6 && Math.abs(top-box.top) < Math.max(height,box.height)+6);
+          if (allowCallouts && fits && !isBehind && inBounds && (!isStageView || isLocked)) {
+            occupied.push({x,top,width,height});
+            labelEl.disabled = false;
+            labelEl.style.left = `${x}px`;
+            labelEl.style.top = `${y}px`;
+            labelEl.style.opacity = isLocked ? '1' : '0.9';
+            labelEl.style.pointerEvents = 'auto';
+          } else {
+            labelEl.disabled = true;
+            labelEl.style.opacity = '0';
+            labelEl.style.pointerEvents = 'none';
+          }
+        }
+      });
+
+      if (lockedWorldPos) {
+        const camOffset = lockedWorldPos.clone().normalize().multiplyScalar(3.5);
+        const desiredCam = lockedWorldPos.clone().add(camOffset).add(new THREE.Vector3(0, 0.95, 0));
+        camera.position.lerp(desiredCam, 0.08);
+        controls.target.lerp(lockedWorldPos, 0.12);
+        controls.update();
+      } else if (isFreeOrbit || isStageView) {
+        controls.update();
+      } else {
+        const desktopShiftX = window.innerWidth >= 1024 ? 3.35 * Math.max(0, 1 - scrollProgress * 2.0) : 0;
+        coreGroup.position.x += (desktopShiftX - coreGroup.position.x) * 0.06;
+
+        const targetCamX = Math.sin(scrollProgress * Math.PI * 1.1) * 2.2 + mouseParallax.x * 0.4;
+        const targetCamY = 2.0 - scrollProgress * 1.9 + mouseParallax.y * 0.3;
+        const targetCamZ = 13.4 - Math.sin(scrollProgress * Math.PI) * 1.8;
+
+        camera.position.lerp(tempVec.set(targetCamX, targetCamY, targetCamZ), 0.06);
+        camera.lookAt(coreGroup.position.x * 0.5, 0, 0);
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSkillsGrid();
+      renderAllProjects();
+      bindScroll();
+      bindGlobalControls();
+      initActiveSectionHighlight();
+      initScrollReveals();
+      startGraphics();
+    });
+
+    async function startGraphics() {
+      try {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.onload = resolve;
+          script.onerror = () => reject(new Error('Local 3D bundle unavailable'));
+          script.src = './assets/three/graphics.js';
+          document.head.appendChild(script);
+        });
+        ({THREE, OrbitControls} = window.portfolioGraphics);
+        clock = new THREE.Clock();
+        tempVec = new THREE.Vector3();
+        initThreeScene();
+        if (window.innerWidth < 640 || prefersReducedMotion) toggleLowPower();
+        animate();
+      } catch (error) {
+        console.warn('3D unavailable. Portfolio content remains available.', error);
+        renderer?.dispose();
+        renderer = null;
+        document.querySelectorAll('[data-focus-node],#modal-focus-3d,#hero-stage-btn,#dock-stage-btn,#dock-power-btn,#dock-orbit-btn').forEach(el => {
+          el.disabled = true;
+          el.title = '3D unavailable. Check connection and WebGL support.';
+        });
+      }
+    }
+  </script>
+</body>
+</html>
